@@ -13,7 +13,7 @@ export default function Reviews({ compact = false }: { compact?: boolean }) {
           {picks.map((r) => (
             <li key={r.name} className="flex flex-col bg-ink p-8 md:p-10">
               <div role="img" className="flex gap-1 text-champagne" aria-label={`${r.rating} out of 5 stars`}>{Array.from({ length: r.rating }).map((_, i) => <Star key={i} className="h-3.5 w-3.5" />)}</div>
-              <p className="mt-6 flex-1 font-serif text-xl italic leading-relaxed text-bone md:text-2xl">“{r.text}”</p>
+              <p className="mt-6 flex-1 text-lg leading-relaxed text-bone md:text-xl">“{r.text}”</p>
               <p className="mt-6 text-xs uppercase tracking-[0.18em] text-mist">{r.name} · {fmt(r.month)}</p>
             </li>
           ))}
@@ -30,7 +30,7 @@ export default function Reviews({ compact = false }: { compact?: boolean }) {
       <figure className="lg:col-span-6">
         <div role="img" className="flex gap-1 text-champagne" aria-label="5 out of 5 stars">{Array.from({ length: 5 }).map((_, i) => <Star key={i} />)}</div>
         <blockquote className="mt-6">
-          <p className="font-serif text-[clamp(1.35rem,2.1vw,1.9rem)] italic leading-[1.4] text-bone">“{lead.text}”</p>
+          <p className="text-[clamp(1.25rem,1.9vw,1.7rem)] leading-[1.4] text-bone">“{lead.text}”</p>
         </blockquote>
         <figcaption className="mt-6 text-sm text-mist">{lead.name} · Google review · {fmt(lead.month)}</figcaption>
         <a href={business.googleReviewsUrl} target="_blank" rel="noopener" className="link-line mt-10 text-sm uppercase tracking-[0.18em] text-silver">

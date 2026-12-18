@@ -77,10 +77,24 @@ export default function Hero() {
     };
   }, []);
 
+  const drag = useRef(0);
+  const dragging = useRef<number | null>(null);
   const onMove = useCallback((e: React.PointerEvent) => {
     if (e.pointerType !== "mouse") return;
     pointer.current.x = (e.clientX / window.innerWidth) * 2 - 1;
     pointer.current.y = -((e.clientY / window.innerHeight) * 2 - 1);
+    if (dragging.current !== null) {
+      drag.current += ((e.clientX - dragging.current) / window.innerWidth) * Math.PI * 1.6;
+      dragging.current = e.clientX;
+    }
+  }, []);
+  // Drag the car round with the mouse (touch keeps scrolling the page).
+  const onDown = useCallback((e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse" || (e.target as HTMLElement).closest("a,button")) return;
+    dragging.current = e.clientX;
+  }, []);
+  const onUp = useCallback(() => {
+    dragging.current = null;
   }, []);
 
   return (
@@ -89,8 +103,11 @@ export default function Hero() {
       aria-labelledby="hero-title"
       className="relative h-[230svh] md:h-[300vh]"
       onPointerMove={onMove}
+      onPointerDown={onDown}
+      onPointerUp={onUp}
+      onPointerLeave={onUp}
     >
-      <div className="sticky top-0 h-[100svh] w-full overflow-hidden grain">
+      <div className={`sticky top-0 h-[100svh] w-full overflow-hidden ${ready ? "cursor-grab active:cursor-grabbing" : ""}`}>
         {/* Poster: real render of the 3D scene; shown until WebGL is ready and when 3D is unavailable */}
         <Image
           src="/media/hero/hero-poster.webp"
@@ -102,9 +119,10 @@ export default function Hero() {
         />
         {mode !== "poster" && (
           <div className={`absolute inset-0 transition-opacity duration-[1400ms] ${ready ? "opacity-100" : "opacity-0"}`}>
-            <HeroScene progress={progress} pointer={pointer} finish={finish} lite={mode === "lite"} onReady={() => setReady(true)} active={active} />
+            <HeroScene progress={progress} pointer={pointer} finish={finish} lite={mode === "lite"} onReady={() => setReady(true)} active={active} drag={drag} />
           </div>
         )}
+        <div aria-hidden className="pointer-events-none absolute inset-0 hud-grid opacity-60" />
         <div aria-hidden className="pointer-events-none absolute inset-0 vignette" />
         <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 hidden w-3/5 bg-gradient-to-r from-ink/75 via-ink/30 to-transparent md:block" />
         <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-ink to-transparent" />
@@ -132,6 +150,26 @@ export default function Hero() {
             </div>
           </div>
         </div>
+
+        {/* HUD readout */}
+        {ready && (
+          <div aria-hidden className="pointer-events-none absolute right-10 top-28 z-10 hidden w-64 md:block">
+            <div className="hud-corners border border-line bg-ink/40 p-4 backdrop-blur-sm">
+              <p className="mono flex items-center justify-between text-[0.65rem] uppercase tracking-[0.2em] text-champagne">
+                <span>Live 3D · scan</span>
+                <span className="blink h-1.5 w-1.5 rounded-full bg-champagne" />
+              </p>
+              <div className="glow-line mt-3" />
+              <ul className="mono mt-3 grid gap-1.5 text-[0.68rem] uppercase tracking-[0.14em] text-silver">
+                <li className="flex justify-between"><span>Diagnostics</span><span className="text-mist">OBD · live data</span></li>
+                <li className="flex justify-between"><span>Mechanical</span><span className="text-mist">engine · gearbox</span></li>
+                <li className="flex justify-between"><span>Electrical</span><span className="text-mist">ECU · coding</span></li>
+                <li className="flex justify-between"><span>Surface</span><span className="text-mist">PPF · wrap</span></li>
+              </ul>
+              <p className="mono mt-3 text-[0.62rem] uppercase tracking-[0.18em] text-mist">Drag to rotate · scroll to orbit</p>
+            </div>
+          </div>
+        )}
 
         {/* Scroll chapters */}
         <div className="pointer-events-none absolute inset-x-0 bottom-24 z-10 mx-auto max-w-[1600px] px-5 md:bottom-16 md:px-10">

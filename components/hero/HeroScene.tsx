@@ -10,8 +10,8 @@
  * Autos workshop as reflections in the paintwork.
  */
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { ContactShadows, Environment, Lightformer, useGLTF } from "@react-three/drei";
-import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, type MutableRefObject } from "react";
+import { ContactShadows, Environment, Grid, Lightformer, useGLTF } from "@react-three/drei";
+import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
 import * as THREE from "three";
 
 export type Finish = "white" | "obsidian" | "silver";
@@ -31,6 +31,7 @@ type Props = {
   lite: boolean;
   onReady?: () => void;
   active: boolean;
+  drag?: MutableRefObject<number>;
 };
 
 export function Car({
@@ -39,6 +40,8 @@ export function Car({
   progress,
   clone = false,
   spin = true,
+  scan = false,
+  drag,
 }: {
   finish: Finish;
   onReady?: () => void;
@@ -47,11 +50,35 @@ export function Car({
   clone?: boolean;
   /** Turn the car slightly with scroll progress (hero only). */
   spin?: boolean;
+  /** Sweep a blue laser-scan band along the car. */
+  scan?: boolean;
+  /** Extra rotation (radians) from the visitor dragging the car. */
+  drag?: MutableRefObject<number>;
 }) {
   const { scene: source } = useGLTF(MODEL, false, true);
   const scene = useMemo(() => (clone ? source.clone(true) : source), [source, clone]);
   const group = useRef<THREE.Group>(null);
   const wheels = useRef<THREE.Object3D[]>([]);
+
+  // Laser scan: a wireframe copy of the car, visible only inside a thin moving band.
+  const planes = useMemo(() => [new THREE.Plane(), new THREE.Plane()], []);
+  const scanMat = useMemo(
+    () =>
+      new THREE.MeshBasicMaterial({
+        color: "#6ea2ff",
+        wireframe: true,
+        transparent: true,
+        opacity: 0.6,
+        depthWrite: false,
+        clippingPlanes: planes,
+        toneMapped: false,
+      }),
+    [planes],
+  );
+  const [ghost, setGhost] = useState<THREE.Object3D | null>(null);
+  const sheet = useRef<THREE.Mesh>(null);
+  const tmpN = useMemo(() => new THREE.Vector3(), []);
+  const tmpP = useMemo(() => new THREE.Vector3(), []);
 
   const paint = useMemo(
     () =>
@@ -115,8 +142,16 @@ export function Car({
         });
       }
     });
+    if (scan) {
+      const ghost = scene.clone(true);
+      ghost.traverse((o) => {
+        const m = o as THREE.Mesh;
+        if (m.isMesh) m.material = scanMat;
+      });
+      setGhost(ghost);
+    }
     onReady?.();
-  }, [scene, paint, onReady]);
+  }, [scene, paint, onReady, scan, scanMat]);
 
   // Smoothly blend paint when the finish changes.
   const target = useMemo(() => new THREE.Color(), []);
@@ -127,12 +162,32 @@ export function Car({
     paint.metalness += (f.metalness - paint.metalness) * Math.min(1, dt * 3);
     paint.roughness += (f.roughness - paint.roughness) * Math.min(1, dt * 3);
     const p = progress.current;
-    if (spin && group.current) group.current.rotation.y = THREE.MathUtils.lerp(group.current.rotation.y, -0.35 + p * 0.9, Math.min(1, dt * 2.5));
+    const extra = drag?.current ?? 0;
+    if (spin && group.current) group.current.rotation.y = THREE.MathUtils.lerp(group.current.rotation.y, -0.35 + p * 0.9 + extra, Math.min(1, dt * 2.5));
+    if (scan && sheet.current && group.current) {
+      // front (+z) to back and round again every 4.5 s
+      const t = (performance.now() / 4500) % 1;
+      const z = 2.5 - t * 5;
+      sheet.current.position.z = z;
+      sheet.current.getWorldPosition(tmpP);
+      tmpN.set(0, 0, 1).applyQuaternion(group.current.quaternion);
+      planes[0].setFromNormalAndCoplanarPoint(tmpN, tmpP); // keeps the part in front of the sheet
+      planes[1].setFromNormalAndCoplanarPoint(tmpN.negate(), tmpP.addScaledVector(tmpN, -0.45)); // up to 0.45 m ahead
+      const mat = sheet.current.material as THREE.MeshBasicMaterial;
+      mat.opacity = 0.07 * Math.sin(t * Math.PI);
+    }
   });
 
   return (
     <group ref={group}>
       <primitive object={scene} />
+      {ghost && <primitive object={ghost} />}
+      {scan && (
+        <mesh ref={sheet} position={[0, 0.7, 0]}>
+          <planeGeometry args={[2.3, 1.25]} />
+          <meshBasicMaterial color="#4d8dff" transparent opacity={0.12} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+        </mesh>
+      )}
     </group>
   );
 }
@@ -236,9 +291,9 @@ export function Studio({ lite }: { lite: boolean }) {
       <Lightformer form="rect" intensity={5} color="#ffffff" position={[-6, 1.6, 0]} rotation={[0, Math.PI / 2, 0]} scale={[14, 0.8, 1]} />
       <Lightformer form="rect" intensity={2.4} color="#ffffff" position={[0, 6, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[6, 10, 1]} />
       <Lightformer form="rect" intensity={2.5} color="#ffffff" position={[0, 1.5, 9]} scale={[14, 2, 1]} />
-      <Lightformer form="rect" intensity={3.5} color="#f0d9b5" position={[6, 1.2, 0]} rotation={[0, -Math.PI / 2, 0]} scale={[14, 0.6, 1]} />
+      <Lightformer form="rect" intensity={3.5} color="#bcd2ff" position={[6, 1.2, 0]} rotation={[0, -Math.PI / 2, 0]} scale={[14, 0.6, 1]} />
       <Lightformer form="rect" intensity={1.2} color="#ffffff" position={[0, 2, -8]} scale={[10, 3, 1]} />
-      <Lightformer form="ring" intensity={1.5} color="#c9a46a" position={[4, 3, 6]} scale={2.5} />
+      <Lightformer form="ring" intensity={1.5} color="#4d8dff" position={[4, 3, 6]} scale={2.5} />
     </Environment>
   );
 }
@@ -272,7 +327,7 @@ export function Pauser({ active }: { active: boolean }) {
   return null;
 }
 
-export default function HeroScene({ progress, pointer, finish, lite, onReady, active }: Props) {
+export default function HeroScene({ progress, pointer, finish, lite, onReady, active, drag }: Props) {
   return (
     <Canvas
       dpr={lite ? [1, 1.5] : [1, 2]}
@@ -281,17 +336,30 @@ export default function HeroScene({ progress, pointer, finish, lite, onReady, ac
       onCreated={({ gl }) => {
         gl.toneMapping = THREE.ACESFilmicToneMapping;
         gl.toneMappingExposure = 1.2;
-        gl.setClearColor("#07080a");
+        gl.setClearColor("#04060a");
+        gl.localClippingEnabled = true;
       }}
       aria-hidden
     >
       <Pauser active={active} />
-      <fog attach="fog" args={["#07080a", 9, 26]} />
+      <fog attach="fog" args={["#04060a", 9, 26]} />
       <Suspense fallback={null}>
         <Studio lite={lite} />
-        <Car finish={finish} onReady={onReady} progress={progress} />
+        <Car finish={finish} onReady={onReady} progress={progress} scan={!lite} drag={drag} />
         <ContactShadows position={[0, 0.001, 0]} opacity={0.85} scale={12} blur={2.6} far={3} resolution={lite ? 256 : 512} frames={1} color="#000000" />
         <Floor />
+        <Grid
+          position={[0, 0.002, 0]}
+          infiniteGrid
+          cellSize={0.5}
+          cellThickness={0.6}
+          cellColor="#16305e"
+          sectionSize={2.5}
+          sectionThickness={1.1}
+          sectionColor="#3f7bff"
+          fadeDistance={16}
+          fadeStrength={2.2}
+        />
       </Suspense>
       <Rig progress={progress} pointer={pointer} />
     </Canvas>

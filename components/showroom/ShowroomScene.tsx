@@ -95,11 +95,11 @@ export default function ShowroomScene({ touch, lite, active, selected, onSelect,
       onCreated={({ gl }) => {
         gl.toneMapping = THREE.ACESFilmicToneMapping;
         gl.toneMappingExposure = 1.2;
-        gl.setClearColor("#07080a");
+        gl.setClearColor("#04060a");
       }}
     >
       <Pauser active={active} />
-      <fog attach="fog" args={["#07080a", 10, 28]} />
+      <fog attach="fog" args={["#04060a", 10, 28]} />
       <Suspense fallback={null}>
         <Studio lite={lite} />
         <Car finish={finish} onReady={onReady} progress={still} clone spin={false} />

@@ -135,7 +135,7 @@ export default function BrandMorph() {
                   <Image src={c.src} alt={c.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
                 </div>
               ))}
-              <div ref={sweep} aria-hidden className="pointer-events-none absolute inset-y-0 w-px bg-champagne opacity-0 shadow-[0_0_24px_6px_rgba(201,164,106,0.55)]" />
+              <div ref={sweep} aria-hidden className="pointer-events-none absolute inset-y-0 w-px bg-champagne opacity-0 shadow-[0_0_24px_6px_rgba(77,141,255,0.55)]" />
               <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-ink/70 to-transparent" />
               <p className="absolute right-4 top-20 text-[0.68rem] md:bottom-6 md:left-6 md:right-auto md:top-auto uppercase tracking-[0.24em] text-silver ">
                 <span className="tabular text-champagne">{String(index + 1).padStart(2, "0")}</span> / {String(cars.length).padStart(2, "0")} · Station One Autos, Al Quoz
