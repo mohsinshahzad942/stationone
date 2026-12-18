@@ -75,7 +75,7 @@ const cars: { brand: string; model: string; text: string; src: string; alt: stri
 
 const N = cars.length;
 const STEP = 360 / N;
-const AUTO_MS = 4200;
+const AUTO_S = 2.1; // seconds per car
 
 /** Shortest signed difference between two angles, in -180..180. */
 const wrap = (a: number) => ((((a + 180) % 360) + 360) % 360) - 180;
@@ -92,15 +92,19 @@ export default function CarRing() {
   const target = useRef(0); // rotation we are easing towards
   const drag = useRef<{ x: number; start: number; moved: boolean } | null>(null);
   const paused = useRef(false);
+  const resumeAt = useRef(0);
+  const sectionRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
 
   const goTo = useCallback((i: number) => {
     // turn the short way round to card i
     const want = -i * STEP;
     target.current = angle.current + wrap(want - angle.current);
+    resumeAt.current = performance.now() + 2500;
   }, []);
   const step = useCallback((d: number) => {
     target.current = Math.round(target.current / STEP) * STEP - d * STEP;
+    resumeAt.current = performance.now() + 2500;
   }, []);
 
   useEffect(() => {
@@ -108,10 +112,16 @@ export default function CarRing() {
     let raf = 0;
     let visible = true;
     let last = -1;
-    const tick = () => {
+    let prev = performance.now();
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - prev) / 1000);
+      prev = now;
+      const idle = !paused.current && !drag.current && now > resumeAt.current && document.visibilityState === "visible";
+      // continuous, smooth auto-rotation: one car every AUTO_S seconds
+      if (idle && !reduced) target.current -= (STEP / AUTO_S) * dt;
       const a = angle.current;
       const t = target.current;
-      angle.current = reduced ? t : a + (t - a) * 0.08;
+      angle.current = reduced || drag.current ? t : a + (t - a) * Math.min(1, dt * 7);
       if (ring.current) ring.current.style.transform = `translateZ(calc(var(--r) * -1)) rotateY(${angle.current}deg)`;
       cards.current.forEach((c, i) => {
         if (!c) return;
@@ -127,57 +137,54 @@ export default function CarRing() {
       }
       raf = visible ? requestAnimationFrame(tick) : 0;
     };
-    tick();
+    raf = requestAnimationFrame(tick);
 
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
-      if (visible && !raf) raf = requestAnimationFrame(tick);
+      if (visible && !raf) {
+        prev = performance.now();
+        raf = requestAnimationFrame(tick);
+      }
     });
     if (stage.current) io.observe(stage.current);
-
-    const auto = reduced
-      ? 0
-      : window.setInterval(() => {
-          if (!paused.current && !drag.current && visible && document.visibilityState === "visible") step(1);
-        }, AUTO_MS);
 
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
-      if (auto) clearInterval(auto);
     };
-  }, [step]);
+  }, []);
 
-  // Touch: native listeners so a sideways swipe turns the ring and a vertical one still scrolls the page.
+  // Touch: native listeners on the whole section, so a sideways swipe anywhere on it turns the ring
+  // (following the finger 1:1) and a vertical swipe still scrolls the page.
   useEffect(() => {
-    const el = stage.current;
+    const el = sectionRef.current;
     if (!el) return;
     let sx = 0, sy = 0, start = 0, axis: "x" | "y" | null = null, t0 = 0;
     const ts = (e: TouchEvent) => {
       const t = e.touches[0];
-      sx = t.clientX; sy = t.clientY; start = target.current; axis = null; t0 = performance.now();
-      paused.current = true;
+      sx = t.clientX; sy = t.clientY; start = angle.current; axis = null; t0 = performance.now();
     };
     const tm = (e: TouchEvent) => {
       const t = e.touches[0];
       const dx = t.clientX - sx, dy = t.clientY - sy;
-      if (!axis && Math.hypot(dx, dy) > 8) axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+      if (!axis && Math.max(Math.abs(dx), Math.abs(dy)) > 4) axis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
       if (axis !== "x") return;
-      e.preventDefault();
+      if (e.cancelable) e.preventDefault();
       drag.current = { x: sx, start, moved: true };
-      target.current = start + dx * 0.35;
+      target.current = start + dx * 0.4;
     };
     const te = (e: TouchEvent) => {
       if (axis === "x") {
         const dx = (e.changedTouches[0]?.clientX ?? sx) - sx;
-        const fast = Math.abs(dx) / Math.max(1, performance.now() - t0) > 0.35;
+        const fast = Math.abs(dx) / Math.max(1, performance.now() - t0) > 0.3;
+        const from = Math.round(start / STEP) * STEP;
         let snap = Math.round(target.current / STEP) * STEP;
-        // a short flick still moves at least one car
-        if (snap === Math.round(start / STEP) * STEP && (Math.abs(dx) > 30 || fast)) snap -= Math.sign(dx) * -STEP;
+        // a short flick still moves one car
+        if (snap === from && (Math.abs(dx) > 25 || fast)) snap = from + Math.sign(dx) * STEP;
         target.current = snap;
+        resumeAt.current = performance.now() + 2500;
       }
       axis = null;
-      paused.current = false;
       window.setTimeout(() => (drag.current = null), 0);
     };
     el.addEventListener("touchstart", ts, { passive: true });
@@ -210,13 +217,16 @@ export default function CarRing() {
   const onUp = () => {
     const d = drag.current;
     drag.current = null;
-    if (d?.moved) target.current = Math.round(target.current / STEP) * STEP;
+    if (d?.moved) {
+      target.current = Math.round(target.current / STEP) * STEP;
+      resumeAt.current = performance.now() + 2500;
+    }
   };
 
   const car = cars[active];
 
   return (
-    <section aria-labelledby="ring-title" className="relative overflow-hidden border-t border-line py-20 md:py-28">
+    <section ref={sectionRef} aria-labelledby="ring-title" className="relative touch-pan-y overflow-hidden border-t border-line py-20 md:py-28">
       <div aria-hidden className="hud-grid pointer-events-none absolute inset-0 opacity-30" />
       <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-champagne/10 blur-[120px]" />
 
