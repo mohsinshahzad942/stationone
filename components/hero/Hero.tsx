@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { whatsappLink, business } from "@/lib/site";
 import { Arrow, WhatsApp } from "../Icons";
 import type { Finish } from "./HeroScene";
+import { canUseWebGL } from "@/lib/webgl";
 
 const HeroScene = dynamic(() => import("./HeroScene"), { ssr: false });
 
@@ -16,27 +17,11 @@ const chapters = [
 ];
 
 const finishes: { id: Finish; label: string; swatch: string }[] = [
+  { id: "white", label: "Pearl white", swatch: "#f1f0ec" },
   { id: "obsidian", label: "Obsidian", swatch: "#16181c" },
   { id: "silver", label: "Liquid silver", swatch: "#b3b8bf" },
-  { id: "champagne", label: "Champagne", swatch: "#9c8158" },
 ];
 
-function canUseWebGL() {
-  try {
-    const c = document.createElement("canvas");
-    const gl = window.WebGL2RenderingContext ? c.getContext("webgl2") : null;
-    if (!gl) return false;
-    // CPU-only renderers (no GPU) would make the page sluggish: keep the poster there.
-    // Append ?3d=force to the URL to override, e.g. for screenshots in headless browsers.
-    if (new URLSearchParams(location.search).get("3d") === "force") return true;
-    const info = gl.getExtension("WEBGL_debug_renderer_info");
-    const renderer = String(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
-    gl.getExtension("WEBGL_lose_context")?.loseContext();
-    return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer);
-  } catch {
-    return false;
-  }
-}
 
 export default function Hero() {
   const section = useRef<HTMLElement>(null);
@@ -46,7 +31,7 @@ export default function Hero() {
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState(true);
   const [chapter, setChapter] = useState(-1);
-  const [finish, setFinish] = useState<Finish>("obsidian");
+  const [finish, setFinish] = useState<Finish>("white");
 
   // Decide whether to load 3D, after the page has painted (keeps LCP on the headline).
   useEffect(() => {
@@ -121,6 +106,7 @@ export default function Hero() {
           </div>
         )}
         <div aria-hidden className="pointer-events-none absolute inset-0 vignette" />
+        <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 hidden w-3/5 bg-gradient-to-r from-ink/75 via-ink/30 to-transparent md:block" />
         <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-ink to-transparent" />
 
         {/* Headline */}
@@ -138,8 +124,7 @@ export default function Hero() {
           </div>
           <div className="grid gap-8 md:grid-cols-12 md:items-end">
             <p className="lede fade-up max-w-md md:col-span-5">
-              {business.name} is an independent workshop for luxury, performance and everyday cars. Diagnostics, mechanical and electrical repair,
-              bodywork, protection film and servicing, all under one roof.
+              Independent workshop for luxury and performance cars in Al Quoz, Dubai. Diagnosis first, clear quote, then the repair.
             </p>
             <div className="fade-up flex flex-wrap gap-3 md:col-span-7 md:justify-end">
               <Link href="/contact/#book" className="btn btn-primary">Book Your Appointment <Arrow /></Link>
@@ -166,6 +151,9 @@ export default function Hero() {
         {/* Finish selector: a small interactive touch, only when the 3D car is live */}
         {ready && (
           <div className="absolute right-5 top-1/2 z-20 hidden -translate-y-1/2 md:right-10 md:block">
+            <p className="mb-3 flex items-center justify-center gap-1.5 text-[0.6rem] uppercase tracking-[0.22em] text-champagne">
+              <span aria-hidden className="h-1.5 w-1.5 animate-pulse rounded-full bg-champagne" /> 3D
+            </p>
             <fieldset className="glass rounded-full p-1.5">
               <legend className="sr-only">Paint finish of the 3D car</legend>
               <div className="flex flex-col gap-1.5">
@@ -190,7 +178,7 @@ export default function Hero() {
         {/* scroll cue */}
         <div aria-hidden className="absolute bottom-24 right-5 z-10 hidden items-center gap-3 text-[0.68rem] uppercase tracking-[0.3em] text-mist md:bottom-8 md:right-auto md:left-1/2 md:-translate-x-1/2 md:flex">
           <span className="block h-px w-12 bg-mist/60" style={{ transform: "scaleX(calc(0.2 + var(--p, 0)))", transformOrigin: "left" }} />
-          Scroll
+          {ready ? "Scroll to orbit the car" : "Scroll"}
         </div>
       </div>
     </section>

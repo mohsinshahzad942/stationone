@@ -6,7 +6,8 @@ import { ArrowUpRight } from "./Icons";
 
 export default function Footer() {
   const year = new Date().getFullYear();
-  const topBrands = brands.filter((b) => b.tier !== "everyday").slice(0, 14);
+  const topBrands = brands.filter((b) => b.tier !== "everyday").slice(0, 8);
+  const mainServices = services.filter((s) => !s.isNew || s.slug === "computer-diagnostics-dubai").slice(0, 8);
   return (
     <footer className="relative border-t border-line bg-coal pb-24 md:pb-10">
       <div className="mx-auto max-w-[1600px] px-5 md:px-10">
@@ -15,10 +16,7 @@ export default function Footer() {
             <Link href="/" className="relative block h-12 w-[124px]" aria-label={`${business.name} home`}>
               <Image src="/brand/station-one-autos-logo.webp" alt={`${business.name} logo`} fill sizes="124px" className="object-contain object-left" />
             </Link>
-            <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed text-mist">
-              Independent luxury and multi-brand car workshop on 18th Street, Al Quoz Industrial Area 1. Diagnostics, mechanical and electrical repair,
-              bodywork, protection film and servicing for drivers across Dubai.
-            </p>
+            <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed text-mist">Independent luxury car workshop in Al Quoz, Dubai.</p>
             <address className="mt-8 not-italic text-sm leading-7 text-silver">
               <a href={business.mapsUrl} target="_blank" rel="noopener" className="hover:text-bone">{fullAddress}</a>
               <br />
@@ -42,11 +40,14 @@ export default function Footer() {
           <div className="md:col-span-3">
             <h2 className="eyebrow">Services</h2>
             <ul className="mt-5 grid gap-2.5 text-sm">
-              {services.map((s) => (
+              {mainServices.map((s) => (
                 <li key={s.slug}>
                   <Link href={`/services/${s.slug}/`} className="text-silver/85 hover:text-bone">{s.name}</Link>
                 </li>
               ))}
+              <li>
+                <Link href="/services/" className="text-champagne hover:text-bone">All {services.length} services</Link>
+              </li>
             </ul>
           </div>
 

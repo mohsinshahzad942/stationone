@@ -15,7 +15,9 @@ const config: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
-    deviceSizes: [420, 640, 828, 1080, 1280, 1600, 1920],
+    deviceSizes: [420, 640, 828, 1080, 1280, 1600, 1920, 2560, 3840],
+    // One high quality for every photo, for sharp results on 4K and Retina screens.
+    qualities: [90],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
   async redirects() {

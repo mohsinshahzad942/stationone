@@ -55,10 +55,8 @@ export const telLink = `tel:${business.phoneE164}`;
 
 export const nav = [
   { href: "/services/", label: "Services" },
-  { href: "/brands/", label: "Brands" },
-  { href: "/service-contracts/", label: "Service Contracts" },
+  { href: "/service-contracts/", label: "Contracts" },
   { href: "/about/", label: "About" },
-  { href: "/blog/", label: "Journal" },
   { href: "/contact/", label: "Contact" },
 ] as const;
 

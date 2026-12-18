@@ -14,12 +14,12 @@ import { ContactShadows, Environment, Lightformer, useGLTF } from "@react-three/
 import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
 
-export type Finish = "obsidian" | "silver" | "champagne";
+export type Finish = "white" | "obsidian" | "silver";
 
 const FINISHES: Record<Finish, { color: string; metalness: number; roughness: number }> = {
   obsidian: { color: "#1c2027", metalness: 0.8, roughness: 0.26 },
   silver: { color: "#a7adb5", metalness: 0.95, roughness: 0.28 },
-  champagne: { color: "#8c7350", metalness: 0.9, roughness: 0.3 },
+  white: { color: "#f1f0ec", metalness: 0.12, roughness: 0.22 },
 };
 
 const MODEL = "/models/car-concept.glb";
@@ -33,20 +33,36 @@ type Props = {
   active: boolean;
 };
 
-function Car({ finish, onReady, progress }: { finish: Finish; onReady?: () => void; progress: MutableRefObject<number> }) {
-  const { scene } = useGLTF(MODEL, false, true);
+export function Car({
+  finish,
+  onReady,
+  progress,
+  clone = false,
+  spin = true,
+}: {
+  finish: Finish;
+  onReady?: () => void;
+  progress: MutableRefObject<number>;
+  /** Use a private copy of the model, so it can be shown in a second canvas on the same page. */
+  clone?: boolean;
+  /** Turn the car slightly with scroll progress (hero only). */
+  spin?: boolean;
+}) {
+  const { scene: source } = useGLTF(MODEL, false, true);
+  const scene = useMemo(() => (clone ? source.clone(true) : source), [source, clone]);
   const group = useRef<THREE.Group>(null);
   const wheels = useRef<THREE.Object3D[]>([]);
 
   const paint = useMemo(
     () =>
       new THREE.MeshPhysicalMaterial({
-        color: FINISHES.obsidian.color,
-        metalness: FINISHES.obsidian.metalness,
-        roughness: FINISHES.obsidian.roughness,
+        color: FINISHES.white.color,
+        metalness: FINISHES.white.metalness,
+        roughness: FINISHES.white.roughness,
         clearcoat: 1,
         clearcoatRoughness: 0.04,
         envMapIntensity: 1.25,
+        name: "Paint",
       }),
     [],
   );
@@ -57,7 +73,7 @@ function Car({ finish, onReady, progress }: { finish: Finish; onReady?: () => vo
     const size = box.getSize(new THREE.Vector3());
     const long = Math.max(size.x, size.z);
     const s = 4.6 / long;
-    scene.scale.setScalar(s);
+    scene.scale.multiplyScalar(s);
     if (size.x > size.z) scene.rotation.y = Math.PI / 2;
     const box2 = new THREE.Box3().setFromObject(scene);
     const c = box2.getCenter(new THREE.Vector3());
@@ -68,7 +84,12 @@ function Car({ finish, onReady, progress }: { finish: Finish; onReady?: () => vo
     wheels.current = [];
     scene.traverse((o) => {
       const m = o as THREE.Mesh;
-      if (/^Wheel(Front|Rear)(L|R)$/.test(o.name)) wheels.current.push(o);
+      // The source model has the front wheels steered at slightly different angles.
+      // Set every wheel straight (rotation only about the axle) like a parked car.
+      if (/^Wheel(Front|Rear)(L|R)$/.test(o.name)) {
+        o.rotation.set(-1.93, 0, 0);
+        wheels.current.push(o);
+      }
       if (m.isMesh) {
         m.castShadow = false;
         m.receiveShadow = false;
@@ -105,10 +126,8 @@ function Car({ finish, onReady, progress }: { finish: Finish; onReady?: () => vo
     paint.color.lerp(target, Math.min(1, dt * 3));
     paint.metalness += (f.metalness - paint.metalness) * Math.min(1, dt * 3);
     paint.roughness += (f.roughness - paint.roughness) * Math.min(1, dt * 3);
-    // wheels creep forward slightly as the visitor scrolls
     const p = progress.current;
-    wheels.current.forEach((w) => (w.rotation.x = -p * Math.PI * 1.2));
-    if (group.current) group.current.rotation.y = THREE.MathUtils.lerp(group.current.rotation.y, -0.35 + p * 0.9, Math.min(1, dt * 2.5));
+    if (spin && group.current) group.current.rotation.y = THREE.MathUtils.lerp(group.current.rotation.y, -0.35 + p * 0.9, Math.min(1, dt * 2.5));
   });
 
   return (
@@ -120,7 +139,7 @@ function Car({ finish, onReady, progress }: { finish: Finish; onReady?: () => vo
 
 /** Camera path keyed to scroll progress, with gentle mouse parallax. */
 const KEYS: { pos: [number, number, number]; look: [number, number, number]; fov: number }[] = [
-  { pos: [6.2, 1.35, 5.6], look: [0, 0.55, 0], fov: 30 },
+  { pos: [7.0, 1.5, 6.3], look: [0, 0.55, 0], fov: 30 },
   { pos: [0.4, 0.75, 8.2], look: [0, 0.6, 0], fov: 26 },
   { pos: [-5.2, 2.7, -5.4], look: [0, 0.4, 0], fov: 32 },
 ];
@@ -130,6 +149,16 @@ function Rig({ progress, pointer }: Pick<Props, "progress" | "pointer">) {
   const look = useMemo(() => new THREE.Vector3(), []);
   const tmpA = useMemo(() => new THREE.Vector3(), []);
   const tmpB = useMemo(() => new THREE.Vector3(), []);
+  const sph = useMemo(() => new THREE.Spherical(), []);
+  // Keyframes as orbits around the car, so the camera swings round it instead of cutting through it.
+  const orbits = useMemo(
+    () =>
+      KEYS.map((k) => {
+        const s = new THREE.Spherical().setFromVector3(new THREE.Vector3(...k.pos).sub(new THREE.Vector3(...k.look)));
+        return { r: s.radius, phi: s.phi, theta: s.theta };
+      }),
+    [],
+  );
   const smoothed = useRef(0);
   useFrame((_, dt) => {
     smoothed.current += (progress.current - smoothed.current) * Math.min(1, dt * 4);
@@ -137,15 +166,21 @@ function Rig({ progress, pointer }: Pick<Props, "progress" | "pointer">) {
     const i = Math.min(KEYS.length - 2, Math.floor(p));
     const t = THREE.MathUtils.smootherstep(p - i, 0, 1);
     const a = KEYS[i], b = KEYS[i + 1];
-    tmpA.fromArray(a.pos).lerp(tmpB.fromArray(b.pos), t);
+    const oa = orbits[i], ob = orbits[i + 1];
+    let dTheta = ob.theta - oa.theta;
+    if (dTheta > Math.PI) dTheta -= Math.PI * 2;
+    if (dTheta < -Math.PI) dTheta += Math.PI * 2;
     // portrait screens need more distance to keep the car in frame
     const aspect = size.width / size.height;
     const pull = aspect < 1 ? 1.55 : aspect < 1.3 ? 1.2 : 1;
-    tmpA.multiplyScalar(pull);
+    sph.set(THREE.MathUtils.lerp(oa.r, ob.r, t) * pull, THREE.MathUtils.lerp(oa.phi, ob.phi, t), oa.theta + dTheta * t);
+    look.fromArray(a.look).lerp(tmpB.fromArray(b.look), t);
+    // On wide screens shift the car right, away from the headline.
+    if (aspect > 1.3 && i === 0) look.x -= 1.1 * (1 - t);
+    tmpA.setFromSpherical(sph).add(look);
     tmpA.x += pointer.current.x * 0.45;
     tmpA.y += pointer.current.y * 0.22;
     camera.position.lerp(tmpA, Math.min(1, dt * 3.2));
-    look.fromArray(a.look).lerp(tmpB.fromArray(b.look), t);
     camera.lookAt(look);
     const cam = camera as THREE.PerspectiveCamera;
     cam.fov = THREE.MathUtils.lerp(a.fov, b.fov, t);
@@ -192,7 +227,7 @@ function HexCeiling({ lite }: { lite: boolean }) {
   );
 }
 
-function Studio({ lite }: { lite: boolean }) {
+export function Studio({ lite }: { lite: boolean }) {
   return (
     <Environment resolution={lite ? 128 : 256} frames={1} background={false}>
       <color attach="background" args={["#050506"]} />
@@ -208,7 +243,7 @@ function Studio({ lite }: { lite: boolean }) {
   );
 }
 
-function Floor() {
+export function Floor() {
   const tex = useMemo(() => {
     const c = document.createElement("canvas");
     c.width = c.height = 256;
@@ -231,7 +266,7 @@ function Floor() {
   );
 }
 
-function Pauser({ active }: { active: boolean }) {
+export function Pauser({ active }: { active: boolean }) {
   const { setFrameloop } = useThree();
   useEffect(() => setFrameloop(active ? "always" : "never"), [active, setFrameloop]);
   return null;
@@ -240,7 +275,7 @@ function Pauser({ active }: { active: boolean }) {
 export default function HeroScene({ progress, pointer, finish, lite, onReady, active }: Props) {
   return (
     <Canvas
-      dpr={lite ? [1, 1.25] : [1, 1.75]}
+      dpr={lite ? [1, 1.5] : [1, 2]}
       gl={{ antialias: !lite, powerPreference: "high-performance", alpha: false }}
       camera={{ position: KEYS[0].pos, fov: KEYS[0].fov, near: 0.1, far: 80 }}
       onCreated={({ gl }) => {

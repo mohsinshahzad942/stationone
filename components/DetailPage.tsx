@@ -124,18 +124,27 @@ export default function DetailPage({
         </div>
       </section>
 
-      {rest.length > 0 && (
-        <section className="mx-auto max-w-[1600px] px-5 pt-16 md:px-10 md:pt-24">
-          <div className="max-w-5xl">
-            <Highlights blocks={rest} />
-          </div>
+      {(rest.length > 0 || doc.sections.length > 0) && (
+        <section className="mx-auto max-w-[1600px] px-5 pt-10 md:px-10 md:pt-16">
+          {/* The full migrated article stays in the page for search engines, folded for customers. */}
+          <details className="guide group border-y border-line">
+            <summary className="flex cursor-pointer items-center justify-between gap-6 py-7">
+              <span>
+                <span className="eyebrow eyebrow-gold block">Full guide</span>
+                <span className="mt-2 block text-xl font-medium text-bone md:text-2xl">Read more about {serviceName || h1}</span>
+              </span>
+              <span aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line text-champagne transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <div className="pb-10">
+              {rest.length > 0 && (
+                <div className="max-w-5xl">
+                  <Highlights blocks={rest} />
+                </div>
+              )}
+              {doc.sections.length > 0 && <RichSections sections={doc.sections} altFallback={h1} />}
+            </div>
+          </details>
         </section>
-      )}
-
-      {doc.sections.length > 0 && (
-        <div className="mx-auto max-w-[1600px] px-5 py-16 md:px-10 md:py-24">
-          <RichSections sections={doc.sections} altFallback={h1} />
-        </div>
       )}
 
       {extra}
