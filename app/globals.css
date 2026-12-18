@@ -364,7 +364,7 @@ details[open] .faq-icon { transform: rotate(45deg); }
   .garage-floor { height: 14%; background: linear-gradient(to bottom, #0b0e13, #121722 40%, #04060a); }
   .garage-floor::before { content: ""; position: absolute; left: 10%; right: 10%; top: 0; height: 60%; background: radial-gradient(50% 100% at 50% 0%, rgb(77 141 255 / .18), transparent 70%); }
   .garage-frame { left: 3%; right: 3%; top: 14%; bottom: calc(64px + 11%); }
-  @media (min-width: 768px) { .garage-frame { left: 12%; right: 12%; top: 16%; bottom: 11%; } }
+  @media (min-width: 768px) { .garage-frame { left: 0; right: 0; top: 16%; bottom: 11%; } }
   .garage-frame::before { /* pillars and lintel around the opening */
     content: ""; position: absolute; inset: -14px -14px 0 -14px; border: 14px solid #161a21; border-bottom: 0;
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06), 0 0 0 1px rgb(255 255 255 / .05), 0 30px 80px rgb(0 0 0 / .7);
