@@ -1,7 +1,7 @@
 import AboutHero from "@/components/about/AboutHero";
 import Manifesto from "@/components/about/Manifesto";
 import TrustPanel from "@/components/about/TrustPanel";
-import RichSections from "@/components/RichContent";
+import AboutStory from "@/components/about/AboutStory";
 import FaqList from "@/components/Faq";
 import CtaBand from "@/components/CtaBand";
 import PortfolioRail from "@/components/PortfolioRail";
@@ -18,10 +18,7 @@ export default function AboutPage() {
       <AboutHero h1={doc.h1 ?? ""} lede={intro[1]?.x ?? intro[0]?.x ?? ""} />
       <Manifesto />
       <TrustPanel />
-      <div className="mx-auto max-w-[1600px] px-5 py-16 md:px-10 md:py-24">
-        {intro[0] && intro.length > 1 && <p className="lede mb-16 max-w-3xl">{intro[0].x}</p>}
-        <RichSections sections={doc.sections} />
-      </div>
+      <AboutStory lead={intro.length > 1 ? intro[0].x : undefined} sections={doc.sections} />
       <section aria-labelledby="pf" className="border-t border-line py-20 md:py-28">
         <div className="mx-auto max-w-[1600px] px-5 md:px-10">
           <p className="eyebrow eyebrow-gold">Vehicle portfolio</p>
