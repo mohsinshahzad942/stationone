@@ -92,16 +92,24 @@ export default function Hero() {
           <div className="garage-opening absolute inset-0 overflow-hidden">
             <div ref={photo} className="absolute inset-0 will-change-transform" style={{ filter: "brightness(.16) saturate(.5)", transform: "scale(1.12)" }}>
               <Image
-                src="/media/rolls-royce-cullinan-body-work-dubai-station-one-autos-2.webp"
-                alt="Rolls-Royce Cullinan, a real customer car, in the Station One Autos bay under the hexagonal light ceiling"
+                src="/media/hero/rolls-royce-cullinan-garage-bay.webp"
+                alt="Rolls-Royce Cullinan, a real customer car, parked in the Station One Autos bay under the hexagonal light ceiling"
                 fill
                 priority
-                sizes="(min-width:768px) 75vw, 100vw"
-                className="object-cover object-[50%_45%] md:object-[50%_62%]"
+                sizes="(min-width:768px) 80vw, 1px"
+                className="hidden object-cover object-[50%_60%] md:block"
+              />
+              <Image
+                src="/media/rolls-royce-cullinan-body-work-dubai-station-one-autos-2.webp"
+                alt="Rolls-Royce Cullinan, a real customer car, parked in the Station One Autos bay under the hexagonal light ceiling"
+                fill
+                priority
+                sizes="(max-width:767px) 100vw, 1px"
+                className="object-cover object-[50%_60%] md:hidden"
               />
             </div>
             <div ref={glow} aria-hidden className="garage-glow pointer-events-none absolute inset-0" style={{ opacity: 0 }} />
-            <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink/80 via-ink/10 to-ink/50" />
+            <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink/60 via-transparent to-ink/30" />
 
             {/* headline, revealed when the lights come on */}
             <div ref={copy} className="absolute inset-x-0 top-[9%] px-5 text-center md:top-[7%]" style={{ opacity: 0 }}>

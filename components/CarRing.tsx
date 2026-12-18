@@ -255,7 +255,6 @@ export default function CarRing() {
             <button type="button" onClick={() => step(1)} aria-label="Next car" className="flex h-12 w-12 items-center justify-center rounded-full border border-line transition-colors hover:border-champagne hover:text-champagne">
               <Arrow className="h-4 w-4" />
             </button>
-            <p className="mono ml-3 text-[0.65rem] uppercase tracking-[0.2em] text-mist">Drag the ring</p>
           </div>
         </div>
 
