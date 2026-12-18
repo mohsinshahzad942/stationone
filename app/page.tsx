@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Hero from "@/components/hero/Hero";
 import SectionHead from "@/components/SectionHead";
-import BrandMorph from "@/components/BrandMorph";
+import CarRing from "@/components/CarRing";
 import Showroom from "@/components/showroom/Showroom";
 import Contracts from "@/components/Contracts";
 import Reviews from "@/components/Reviews";
@@ -27,13 +27,13 @@ export const metadata = pageMetadata({
 export default function HomePage() {
   return (
     <>
-      {/* 1 — 3D hero */}
+      {/* 1 — Photo hero */}
       <Hero />
 
-      {/* 2 — Real cars from the workshop: Lamborghini → Porsche → BMW */}
-      <BrandMorph />
+      {/* 2 — Real cars from the workshop on a 3D ring */}
+      <CarRing />
 
-      {/* 3 — Services, through the 3D car */}
+      {/* 3 — Services, on a real car */}
       <section aria-labelledby="showroom-title" className="border-t border-line py-24 md:py-32">
         <div className="mx-auto max-w-[1600px] px-5 md:px-10">
           <SectionHead

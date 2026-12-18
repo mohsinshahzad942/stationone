@@ -282,3 +282,46 @@ details[open] .faq-icon { transform: rotate(45deg); }
   .hero-scan-in, .hero-scan-bar, .hero-drift, .hero-progress { animation: none; }
   .hero-progress { width: 100%; }
 }
+
+/* ---------- 3D car ring (homepage section 2) ---------- */
+@layer components {
+  .ring-stage {
+    --r: 250px; --cw: 160px; --ch: 220px;
+    position: relative; height: 400px; perspective: 1300px; perspective-origin: 50% 30%;
+    cursor: grab; touch-action: pan-y; user-select: none;
+  }
+  .ring-stage:active { cursor: grabbing; }
+  @media (min-width: 768px) { .ring-stage { --r: 470px; --cw: 280px; --ch: 384px; height: 640px; perspective: 1900px; } }
+  .ring-tilt { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(-7deg); }
+  .ring { position: absolute; left: 50%; top: 46%; width: 0; height: 0; transform-style: preserve-3d; will-change: transform; }
+  .ring-card {
+    position: absolute; left: calc(var(--cw) / -2); top: calc(var(--ch) / -2); width: var(--cw); height: var(--ch);
+    overflow: hidden; border-radius: 4px; border: 1px solid rgb(160 190 255 / 0.18); background: #090c12;
+    backface-visibility: visible; transition: border-color .4s, box-shadow .4s;
+    -webkit-box-reflect: below 10px linear-gradient(transparent 62%, rgb(255 255 255 / 0.16));
+  }
+  .ring-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(4 6 10 / .85), transparent 45%); pointer-events: none; }
+  .ring-card.is-front { border-color: rgb(77 141 255 / .9); box-shadow: 0 0 40px rgb(77 141 255 / .45), 0 30px 60px rgb(0 0 0 / .6); }
+  .ring-label {
+    position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 1; text-align: left;
+    font-size: .58rem; letter-spacing: .16em; text-transform: uppercase; color: #eef2f8;
+  }
+  @media (min-width: 768px) { .ring-label { font-size: .66rem; left: 14px; bottom: 14px; } }
+  .ring-floor { position: absolute; left: 50%; top: calc(46% + var(--ch) / 2 + 24px); width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(90deg); }
+  .ring-floor span {
+    position: absolute; left: calc(var(--r) * -1.25); top: calc(var(--r) * -1.25); width: calc(var(--r) * 2.5); height: calc(var(--r) * 2.5);
+    border-radius: 50%; border: 1px solid rgb(77 141 255 / .45); box-shadow: 0 0 30px rgb(77 141 255 / .35), inset 0 0 60px rgb(77 141 255 / .15);
+  }
+  .ring-floor span + span {
+    left: calc(var(--r) * -0.9); top: calc(var(--r) * -0.9); width: calc(var(--r) * 1.8); height: calc(var(--r) * 1.8);
+    border: 1px dashed rgb(143 184 255 / .35); box-shadow: none; animation: ring-spin 40s linear infinite;
+  }
+  @keyframes ring-spin { to { transform: rotate(360deg); } }
+  .ring-copy > * { animation: ring-in .7s cubic-bezier(.2,.7,.2,1) both; }
+  .ring-copy > *:nth-child(2) { animation-delay: .05s; }
+  .ring-copy > *:nth-child(3) { animation-delay: .1s; }
+  .ring-copy > *:nth-child(4) { animation-delay: .15s; }
+  .ring-copy > *:nth-child(5) { animation-delay: .2s; }
+  @keyframes ring-in { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+  @media (prefers-reduced-motion: reduce) { .ring-copy > *, .ring-floor span + span { animation: none; } }
+}
