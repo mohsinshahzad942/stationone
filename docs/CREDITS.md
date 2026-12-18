@@ -8,8 +8,7 @@ All photographs and the logo are Station One Autos' own, taken from stationoneau
 
 The hero is built from the workshop's own portrait photo of a customer's Rolls-Royce Cullinan in the hexagon-lit bay:
 
-- `public/media/hero/rolls-royce-cullinan-cutout.webp`: the car, cut out of that photo (Adobe background removal). Unaltered otherwise.
-- `public/media/hero/garage-bay-empty.webp`: the same bay without the car. The photo was widened to landscape with Adobe Photoshop generative expand (far left and right walls, floor and ceiling generated), and the floor and back wall where the car stood were filled with generated content so the car can drive in and out. Everything else is the original photograph.
+- `public/media/hero/rolls-royce-cullinan-garage-bay.webp`: the workshop photo of the Cullinan in the bay, widened to landscape with Adobe Photoshop generative expand (far left and right walls, floor and ceiling generated). The car and the centre of the bay are the original photograph.
 
 ## Fonts
 

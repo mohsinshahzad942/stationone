@@ -391,6 +391,4 @@ details[open] .faq-icon { transform: rotate(45deg); }
 @layer components {
   .garage-opening { container-type: size; }
   .garage-plate { position: absolute; left: 50%; top: 58%; width: max(100cqw, 160cqh); aspect-ratio: 1.6; transform: translate(-50%, -58%); }
-  .garage-car { position: absolute; left: 30.98%; top: 35.23%; width: 35.18%; height: 43.67%; transform-origin: 50% 100%; will-change: transform; }
-  .garage-car-shadow { position: absolute; left: 2%; right: 2%; bottom: -3%; height: 14%; border-radius: 50%; background: radial-gradient(closest-side, rgb(0 0 0 / .75), rgb(0 0 0 / .35) 60%, transparent); filter: blur(6px); }
 }

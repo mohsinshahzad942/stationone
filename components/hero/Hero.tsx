@@ -7,11 +7,10 @@ import { Arrow, WhatsApp } from "../Icons";
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 /** Maps the timeline t (0..1) to a 0..1 phase that runs between a and b. */
 const phase = (t: number, a: number, b: number) => clamp((t - a) / (b - a));
 
-const DURATION = 2600; // ms for the whole opening (and the reverse)
+const DURATION = 1700; // ms for the whole opening (and the reverse)
 
 /**
  * Garage hero. One scroll (wheel, swipe or arrow key) plays the opening: the roller shutter with the
@@ -22,7 +21,6 @@ const DURATION = 2600; // ms for the whole opening (and the reverse)
 export default function Hero() {
   const shutter = useRef<HTMLDivElement>(null);
   const scene = useRef<HTMLDivElement>(null);
-  const car = useRef<HTMLDivElement>(null);
   const glow = useRef<HTMLDivElement>(null);
   const copy = useRef<HTMLDivElement>(null);
   const cue = useRef<HTMLButtonElement>(null);
@@ -37,18 +35,10 @@ export default function Hero() {
     const lit = phase(v, 0.3, 0.5);
     const flick = lit > 0 && lit < 0.7 ? (Math.sin(lit * 60) > 0.1 ? 1 : 0.3) : 1;
     const light = 0.12 + 0.88 * lit * flick;
-    const drive = easeOut(phase(v, 0.42, 0.92));
-    const text = ease(phase(v, 0.78, 1));
+    const text = ease(phase(v, 0.45, 0.8));
 
     if (shutter.current) shutter.current.style.transform = `translate3d(0, ${-door * 101}%, 0)`;
     if (scene.current) scene.current.style.filter = `brightness(${light}) saturate(${0.45 + 0.55 * lit})`;
-    if (car.current) {
-      // from the back wall to its parking spot, decelerating to a stop
-      const s = 0.46 + 0.54 * drive;
-      car.current.style.transform = `translate(${17 * (1 - drive)}%, ${-50 * (1 - drive)}%) scale(${s})`;
-      const moving = drive > 0.02 && drive < 0.98;
-      car.current.style.filter = moving ? `blur(${(1 - drive) * 1.2}px)` : "none";
-    }
     if (glow.current) glow.current.style.opacity = String(lit * flick);
     if (copy.current) {
       copy.current.style.opacity = String(text);
@@ -150,24 +140,20 @@ export default function Hero() {
         <div className="garage-opening absolute inset-0 overflow-hidden">
           <div ref={scene} className="absolute inset-0" style={{ filter: "brightness(.12) saturate(.45)" }}>
             <div className="garage-plate">
-              <Image src="/media/hero/garage-bay-empty.webp" alt="" fill priority sizes="(min-width:768px) 80vw, 180vw" className="object-cover" />
-              <div ref={car} className="garage-car" style={{ transform: "translate(17%, -50%) scale(.46)" }}>
-                <span aria-hidden className="garage-car-shadow" />
-                <Image
-                  src="/media/hero/rolls-royce-cullinan-cutout.webp"
-                  alt="Rolls-Royce Cullinan, a real customer car, in the Station One Autos bay under the hexagonal light ceiling"
-                  fill
-                  priority
-                  sizes="(min-width:768px) 30vw, 70vw"
-                  className="object-contain"
-                />
-              </div>
+              <Image
+                src="/media/hero/rolls-royce-cullinan-garage-bay.webp"
+                alt="Rolls-Royce Cullinan, a real customer car, parked in the Station One Autos bay under the hexagonal light ceiling"
+                fill
+                priority
+                sizes="(min-width:768px) 80vw, 180vw"
+                className="object-cover"
+              />
             </div>
           </div>
           <div ref={glow} aria-hidden className="garage-glow pointer-events-none absolute inset-0" style={{ opacity: 0 }} />
           <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink/60 via-transparent to-ink/30" />
 
-          {/* headline, revealed when the car stops */}
+          {/* headline, revealed once the door is up */}
           <div ref={copy} className="absolute inset-x-0 top-[8%] px-5 text-center md:top-[6%]" style={{ opacity: 0 }}>
             <p className="eyebrow eyebrow-gold">Al Quoz Industrial Area 1 · Dubai</p>
             <h1 id="hero-title" className="display garage-title mx-auto mt-4">
