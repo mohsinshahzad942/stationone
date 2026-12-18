@@ -125,7 +125,7 @@ export default function Hero() {
 
         {/* Headline */}
         <div
-          className="relative z-10 mx-auto flex h-full max-w-[1600px] flex-col justify-between px-5 pb-24 pt-28 md:px-10 md:pb-14 md:pt-36"
+          className="relative z-10 mx-auto flex h-full max-w-[1600px] flex-col justify-between px-5 pb-24 pt-28 md:px-10 md:pb-28 md:pt-36"
           style={{ opacity: "calc(1 - var(--p, 0) * 3.2)", transform: "translateY(calc(var(--p, 0) * -120px))" }}
         >
           <div>
@@ -188,7 +188,7 @@ export default function Hero() {
         )}
 
         {/* scroll cue */}
-        <div aria-hidden className="absolute bottom-24 right-5 z-10 hidden items-center gap-3 text-[0.68rem] uppercase tracking-[0.3em] text-mist md:bottom-14 md:right-10 md:flex">
+        <div aria-hidden className="absolute bottom-24 right-5 z-10 hidden items-center gap-3 text-[0.68rem] uppercase tracking-[0.3em] text-mist md:bottom-8 md:right-auto md:left-1/2 md:-translate-x-1/2 md:flex">
           <span className="block h-px w-12 bg-mist/60" style={{ transform: "scaleX(calc(0.2 + var(--p, 0)))", transformOrigin: "left" }} />
           Scroll
         </div>
