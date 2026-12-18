@@ -8,6 +8,7 @@ import Contracts from "@/components/Contracts";
 import Reviews from "@/components/Reviews";
 import EnquiryForm from "@/components/EnquiryForm";
 import MapEmbed from "@/components/MapEmbed";
+import VideoShort from "@/components/VideoShort";
 import { Arrow, WhatsApp, Phone } from "@/components/Icons";
 import { getPage } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
@@ -56,7 +57,28 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4 — Service contracts */}
+      {/* 4 — Video */}
+      <section aria-labelledby="video-title" className="relative overflow-hidden border-t border-line py-24 md:py-32">
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_60%_at_70%_50%,rgb(77_141_255/.10),transparent_70%)]" />
+        <div className="relative mx-auto grid max-w-[1600px] items-center gap-14 px-5 md:grid-cols-12 md:px-10">
+          <div className="reveal md:col-span-6 md:col-start-2">
+            <p className="eyebrow eyebrow-gold">On video</p>
+            <h2 id="video-title" className="display display-l mt-5">
+              See it <span className="serif-accent">for yourself.</span>
+            </h2>
+            <p className="lede mt-6 max-w-md">A short from the Station One Autos YouTube channel. Like what you see? Book a visit to our Al Quoz workshop.</p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Link href="/contact/" className="btn btn-primary">Book your appointment <Arrow /></Link>
+              <a href={whatsappLink()} target="_blank" rel="noopener" className="btn btn-ghost"><WhatsApp /> WhatsApp us</a>
+            </div>
+          </div>
+          <div className="reveal md:col-span-4">
+            <VideoShort id="kcmsiSST05M" title="Station One Autos on YouTube" />
+          </div>
+        </div>
+      </section>
+
+      {/* 5 — Service contracts */}
       <section aria-labelledby="contracts-title" className="border-t border-line bg-coal py-24 md:py-32">
         <div className="mx-auto max-w-[1600px] px-5 md:px-10">
           <SectionHead
@@ -71,7 +93,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5 — Reviews */}
+      {/* 6 — Reviews */}
       <section aria-labelledby="reviews-title" className="border-t border-line">
         <div className="mx-auto max-w-[1600px] px-5 py-24 md:px-10 md:py-32">
           <p className="eyebrow eyebrow-gold reveal">Google reviews</p>
@@ -82,7 +104,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6 — Book and find us */}
+      {/* 7 — Book and find us */}
       <section id="book" aria-labelledby="book-title" className="border-t border-line">
         <div className="mx-auto grid max-w-[1600px] gap-16 px-5 py-24 md:px-10 md:py-36 lg:grid-cols-12">
           <div className="lg:col-span-5">
