@@ -325,3 +325,31 @@ details[open] .faq-icon { transform: rotate(45deg); }
   @keyframes ring-in { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
   @media (prefers-reduced-motion: reduce) { .ring-copy > *, .ring-floor span + span { animation: none; } }
 }
+
+/* ---------- About page (editorial hero, manifesto) ---------- */
+@layer components {
+  .ab-word { font-size: clamp(3.4rem, 7.4vw, 7.4rem); position: relative; z-index: 2; line-height: .86; letter-spacing: -.055em; text-transform: uppercase; font-stretch: 104%; }
+  .ab-word > span { display: block; width: max-content; clip-path: inset(0 -2em -.1em 0); padding-bottom: .04em; }
+  .ab-word > span > span { display: inline-block; animation: ab-rise 1s cubic-bezier(.2,.75,.15,1) both; }
+  .ab-word > span:nth-child(2) > span { animation-delay: .11s; }
+  .ab-sup { font-size: .7rem; letter-spacing: .18em; vertical-align: top; margin-left: .6em; color: var(--color-glow); position: relative; top: .9em; }
+  .ab-in { animation: ab-up .8s cubic-bezier(.2,.7,.2,1) both; }
+  .ab-photo {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(to bottom, #000 70%, transparent);
+    -webkit-mask-composite: source-in; mask-composite: intersect;
+    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(to bottom, #000 70%, transparent);
+    animation: ab-photo 1.3s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .ab-glass { background: rgb(255 255 255 / .08); border: 1px solid rgb(255 255 255 / .16); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .ab-plate { background: rgb(4 6 10 / .55); border: 1px solid rgb(160 190 255 / .25); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 20px 50px rgb(0 0 0 / .5); }
+  .ab-line { width: 35%; transform-origin: left; animation: ab-line 1.4s .9s cubic-bezier(.2,.7,.2,1) both; }
+  .ab-manifesto { font-size: clamp(1.75rem, 3.6vw, 3.25rem); line-height: 1.33; letter-spacing: -.028em; font-weight: 500; color: #f4f4f4; }
+  .ab-manifesto span { transition: opacity .2s linear; }
+  @keyframes ab-rise { from { transform: translateY(105%); } to { transform: none; } }
+  @keyframes ab-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes ab-photo { from { opacity: 0; transform: translateY(40px); filter: blur(12px); } to { opacity: 1; transform: none; filter: none; } }
+  @keyframes ab-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @media (prefers-reduced-motion: reduce) {
+    .ab-word > span > span, .ab-in, .ab-photo, .ab-line { animation: none; }
+  }
+}
