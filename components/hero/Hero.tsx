@@ -1,142 +1,135 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { whatsappLink } from "@/lib/site";
 import { Arrow, WhatsApp } from "../Icons";
 
-/** Real customer cars photographed in the Station One Autos workshop. */
-const slides = [
-  {
-    car: "McLaren 570S",
-    work: "Al Quoz workshop",
-    wide: "/media/mclaren-570s-2018-station-one-autos-3.webp",
-    tall: "/media/mclaren-570s-2018-station-one-autos-1.webp",
-    alt: "White McLaren 570S in the Station One Autos workshop, Al Quoz, Dubai",
-  },
-  {
-    car: "Ferrari 488 GTB",
-    work: "Al Quoz workshop",
-    wide: "/media/ferrari-488gtb-2015-station-one-autos-1.webp",
-    tall: "/media/ferrari-488gtb-2015-station-one-autos-1.webp",
-    alt: "Green Ferrari 488 GTB inside the Station One Autos workshop",
-  },
-  {
-    car: "Rolls-Royce",
-    work: "Al Quoz workshop",
-    wide: "/media/rollsroyce-brands-stationoneautos2-1.webp",
-    tall: "/media/rollsroyce-brands-stationoneautos2-1.webp",
-    alt: "White Rolls-Royce with the bonnet open on the workshop floor at Station One Autos",
-  },
-  {
-    car: "Lamborghini Urus Performante",
-    work: "Carbon fibre works",
-    wide: "/media/lamborghini-urus-perfomante-carbon-works-station-one-autos-dubai-4.webp",
-    tall: "/media/lamborghini-urus-perfomante-carbon-works-station-one-autos-dubai-4.webp",
-    alt: "White Lamborghini Urus Performante under the hexagonal LED ceiling at Station One Autos",
-  },
-];
-
-const DURATION = 6500;
+const clamp = (v: number) => Math.min(1, Math.max(0, v));
+const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 /**
- * Full-screen hero of real cars from the workshop. Each change is revealed by a blue scan line;
- * the photo drifts slowly and follows the mouse a little. Reduced motion: no auto-play or drift.
+ * Pinned scroll hero: the workshop's roller shutter, with the Station One Autos logo on it, rolls up
+ * as you scroll. Behind it a real customer car waits in the dark bay; the lights flicker on and the
+ * headline appears. With reduced motion everything is shown open and lit.
  */
 export default function Hero() {
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const frame = useRef<HTMLDivElement>(null);
+  const section = useRef<HTMLElement>(null);
+  const shutter = useRef<HTMLDivElement>(null);
+  const photo = useRef<HTMLDivElement>(null);
+  const glow = useRef<HTMLDivElement>(null);
+  const copy = useRef<HTMLDivElement>(null);
+  const cue = useRef<HTMLDivElement>(null);
+  const ctas = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setTimeout(() => setIndex((i) => (i + 1) % slides.length), DURATION);
-    return () => window.clearTimeout(id);
-  }, [index, paused]);
+    const el = section.current;
+    if (!el) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let raf = 0;
+    let intro = 0; // small automatic lift on load, so the visitor sees the shutter can open
+    const start = performance.now();
 
-  const onMove = useCallback((e: React.PointerEvent) => {
-    if (e.pointerType !== "mouse" || !frame.current) return;
-    const x = (e.clientX / window.innerWidth - 0.5) * -18;
-    const y = (e.clientY / window.innerHeight - 0.5) * -10;
-    frame.current.style.setProperty("--mx", `${x}px`);
-    frame.current.style.setProperty("--my", `${y}px`);
+    const render = () => {
+      const r = el.getBoundingClientRect();
+      const total = r.height - window.innerHeight;
+      const p = reduced ? 1 : total > 0 ? clamp(-r.top / total) : 1;
+      const up = Math.max(intro, ease(clamp(p / 0.58)));
+      const lit = clamp((p - 0.46) / 0.2);
+      // a fluorescent-tube flicker while the lights come on
+      const flick = lit > 0 && lit < 0.55 ? (Math.sin(lit * 70) > 0.2 ? 1 : 0.35) : 1;
+      const light = 0.16 + 0.84 * lit * flick;
+      const text = ease(clamp((p - 0.6) / 0.2));
+
+      if (shutter.current) shutter.current.style.transform = `translate3d(0, ${-up * 100}%, 0)`;
+      if (photo.current) {
+        photo.current.style.filter = `brightness(${light}) saturate(${0.5 + 0.5 * lit})`;
+        photo.current.style.transform = `scale(${1.12 - 0.12 * up})`;
+      }
+      if (glow.current) glow.current.style.opacity = String(lit * flick);
+      if (copy.current) {
+        copy.current.style.opacity = String(text);
+        copy.current.style.transform = `translate3d(0, ${(1 - text) * 30}px, 0)`;
+      }
+      if (ctas.current) {
+        ctas.current.style.opacity = String(text);
+        ctas.current.style.pointerEvents = text > 0.5 ? "auto" : "none";
+      }
+      if (cue.current) cue.current.style.opacity = String(1 - clamp(p / 0.15));
+    };
+
+    const introTick = (now: number) => {
+      const t = clamp((now - start - 500) / 1400);
+      intro = 0.1 * ease(t);
+      render();
+      if (t < 1) raf = requestAnimationFrame(introTick);
+    };
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(render);
+    };
+
+    if (reduced || window.scrollY > 0) render();
+    else raf = requestAnimationFrame(introTick);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
-  const s = slides[index];
   return (
-    <section aria-labelledby="hero-title" className="relative h-[100svh] min-h-[620px] overflow-hidden" onPointerMove={onMove}>
-      {/* Photos */}
-      <div ref={frame} className="absolute inset-0" style={{ transform: "translate3d(var(--mx,0),var(--my,0),0) scale(1.04)", transition: "transform 0.8s cubic-bezier(.2,.7,.1,1)" }}>
-        {slides.map((sl, k) => {
-          const shown = k === index;
-          const prev = k === (index - 1 + slides.length) % slides.length;
-          return (
-            <div
-              key={sl.car}
-              aria-hidden={!shown}
-              className={`absolute inset-0 ${shown ? "z-10 hero-scan-in" : prev ? "z-0" : "z-0 opacity-0"}`}
-            >
-              <Image src={sl.wide} alt={shown ? sl.alt : ""} fill priority={k === 0} sizes="100vw" className={`hidden object-cover md:block ${shown ? "hero-drift" : ""}`} />
-              <Image src={sl.tall} alt={shown ? sl.alt : ""} fill priority={k === 0} sizes="100vw" className={`object-cover md:hidden ${shown ? "hero-drift" : ""}`} />
+    <section ref={section} aria-labelledby="hero-title" className="garage relative h-[230svh] motion-reduce:h-[100svh]">
+      <div className="sticky top-0 h-[100svh] min-h-[600px] overflow-hidden bg-ink">
+        {/* wall, downlight and floor */}
+        <div aria-hidden className="garage-wall absolute inset-0" />
+        <div aria-hidden className="garage-floor absolute inset-x-0 bottom-0" />
+
+        {/* the bay */}
+        <div className="garage-frame absolute">
+          <div className="garage-opening absolute inset-0 overflow-hidden">
+            <div ref={photo} className="absolute inset-0 will-change-transform" style={{ filter: "brightness(.16) saturate(.5)", transform: "scale(1.12)" }}>
+              <Image
+                src="/media/rolls-royce-cullinan-body-work-dubai-station-one-autos-2.webp"
+                alt="Rolls-Royce Cullinan, a real customer car, in the Station One Autos bay under the hexagonal light ceiling"
+                fill
+                priority
+                sizes="(min-width:768px) 75vw, 100vw"
+                className="object-cover object-[50%_45%] md:object-[50%_62%]"
+              />
             </div>
-          );
-        })}
-        <div key={index} aria-hidden className="hero-scan-bar pointer-events-none absolute inset-y-0 z-20 w-[2px]" />
-      </div>
+            <div ref={glow} aria-hidden className="garage-glow pointer-events-none absolute inset-0" style={{ opacity: 0 }} />
+            <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink/80 via-ink/10 to-ink/50" />
 
-      {/* Futuristic overlays */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-r from-ink via-ink/70 to-ink/10" />
-      <div aria-hidden className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-ink via-transparent to-ink/60" />
-      <div aria-hidden className="pointer-events-none absolute inset-0 z-20 hud-grid opacity-50" />
+            {/* headline, revealed when the lights come on */}
+            <div ref={copy} className="absolute inset-x-0 top-[9%] px-5 text-center md:top-[7%]" style={{ opacity: 0 }}>
+              <p className="eyebrow eyebrow-gold">Al Quoz Industrial Area 1 · Dubai</p>
+              <h1 id="hero-title" className="display garage-title mx-auto mt-4">
+                Luxury car repair, <span className="serif-accent">done properly.</span>
+              </h1>
+            </div>
 
-      {/* Content */}
-      <div className="relative z-30 mx-auto flex h-full max-w-[1600px] flex-col justify-between px-5 pb-24 pt-28 md:px-10 md:pb-16 md:pt-36">
-        <div>
-          <p className="eyebrow eyebrow-gold fade-up">Al Quoz Industrial Area 1 · Dubai</p>
-          <h1 id="hero-title" className="display display-xl mt-5 max-w-[13ch]">
-            <span className="line-mask"><span>Luxury car</span></span>
-            <span className="line-mask"><span>repair, done</span></span>
-            <span className="line-mask"><span className="serif-accent">properly.</span></span>
-          </h1>
-          <p className="lede fade-up mt-8 max-w-md">Independent workshop for luxury and performance cars. Diagnosis first, clear quote, then the repair.</p>
-          <div className="fade-up mt-10 flex flex-wrap gap-3">
-            <Link href="/contact/#book" className="btn btn-primary">Book Your Appointment <Arrow /></Link>
-            <a href={whatsappLink()} target="_blank" rel="noopener" className="btn btn-ghost"><WhatsApp className="h-[18px] w-[18px]" /> WhatsApp Our Experts</a>
+            {/* roller shutter */}
+            <div ref={shutter} aria-hidden className="garage-shutter absolute inset-0 will-change-transform">
+              <div className="absolute inset-0 grid place-items-center">
+                <Image src="/brand/station-one-autos-logo.png" alt="" width={520} height={180} priority className="garage-logo w-[62%] max-w-[460px]" />
+              </div>
+              <div className="garage-rail absolute inset-x-0 bottom-0" />
+            </div>
           </div>
+          <div aria-hidden className="garage-header absolute inset-x-0" />
         </div>
 
-        {/* HUD: which real car is on screen */}
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div className="hud-corners border border-line bg-ink/50 px-4 py-3 backdrop-blur-sm" aria-live="polite">
-            <p className="mono flex items-center gap-2 text-[0.65rem] uppercase tracking-[0.2em] text-champagne">
-              <span className="blink h-1.5 w-1.5 rounded-full bg-champagne" /> In our bay now · {String(index + 1).padStart(2, "0")}/{String(slides.length).padStart(2, "0")}
-            </p>
-            <p className="mt-2 text-lg font-medium text-bone md:text-xl">{s.car}</p>
-            <p className="mono text-[0.68rem] uppercase tracking-[0.16em] text-mist">{s.work} · real customer car</p>
-          </div>
-          <div className="flex items-center gap-2" role="group" aria-label="Choose photo">
-            {slides.map((sl, k) => (
-              <button
-                key={sl.car}
-                type="button"
-                onClick={() => {
-                  setIndex(k);
-                  setPaused(true);
-                }}
-                aria-label={`Show ${sl.car}`}
-                aria-pressed={k === index}
-                className="group grid h-11 w-12 place-items-center"
-              >
-                <span className={`block h-[3px] w-10 overflow-hidden rounded-full bg-line`}>
-                  <span
-                    key={k === index ? `on-${index}` : "off"}
-                    className={`block h-full bg-champagne ${k === index ? (paused ? "w-full" : "hero-progress") : k < index ? "w-full opacity-40" : "w-0"}`}
-                    style={{ animationDuration: `${DURATION}ms` }}
-                  />
-                </span>
-              </button>
-            ))}
-          </div>
+        {/* scroll cue, then calls to action */}
+        <div ref={cue} className="pointer-events-none absolute inset-x-0 bottom-[calc(64px+5%)] z-10 text-center md:bottom-[6%]">
+          <p className="mono text-[0.68rem] uppercase tracking-[0.3em] text-silver">Scroll to open</p>
+          <svg viewBox="0 0 24 24" aria-hidden className="garage-bounce mx-auto mt-2 h-4 w-4 fill-none stroke-silver" strokeWidth="1.5"><path d="M6 9l6 6 6-6" /></svg>
+        </div>
+        <div ref={ctas} className="absolute inset-x-0 bottom-[calc(64px+3%)] z-10 flex flex-wrap justify-center gap-3 px-5 md:bottom-[5%]" style={{ opacity: 0 }}>
+          <Link href="/contact/#book" className="btn btn-primary">Book Your Appointment <Arrow /></Link>
+          <a href={whatsappLink()} target="_blank" rel="noopener" className="btn btn-ghost hidden bg-ink/40 backdrop-blur sm:inline-flex"><WhatsApp className="h-[18px] w-[18px]" /> WhatsApp Our Experts</a>
         </div>
       </div>
     </section>

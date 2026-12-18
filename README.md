@@ -86,7 +86,7 @@ docs/           migration map, testing report, content issues, credits, audit da
 
 ## The hero and showroom
 
-The hero (`components/hero/Hero.tsx`) is a full-screen slideshow of four real customer cars from the workshop (McLaren 570S, Ferrari 488 GTB, Rolls-Royce, Lamborghini Urus Performante). Each change is revealed by a blue scan line, the photo drifts slowly and follows the mouse a little, and a panel names the car. It auto-advances every 6.5 seconds; the buttons pause it. With reduced motion there is no drift, parallax or scan.
+The hero (`components/hero/Hero.tsx`) is a pinned scroll scene: the workshop roller shutter, with the Station One Autos logo on it, rolls up as you scroll. Behind it a real customer car (Rolls-Royce Cullinan, photographed in the bay) waits in the dark, the lights flicker on and the headline and booking buttons appear. The shutter, frame and lighting are plain CSS. With reduced motion the scene is shown open and lit.
 
 The showroom section (`components/showroom/Showroom.tsx`) puts numbered hotspots on a side photo of the McLaren 570S. Each hotspot opens the matching services; the list beside it does the same for keyboard and screen-reader users.
 

@@ -353,3 +353,38 @@ details[open] .faq-icon { transform: rotate(45deg); }
     .ab-word > span > span, .ab-in, .ab-photo, .ab-line { animation: none; }
   }
 }
+
+/* ---------- Garage-door hero ---------- */
+@layer components {
+  .garage-wall {
+    background:
+      radial-gradient(60% 40% at 50% 0%, rgb(140 165 210 / .22), transparent 70%),
+      linear-gradient(90deg, #07090d 0%, #0e1218 14%, #0b0e13 50%, #0e1218 86%, #07090d 100%);
+  }
+  .garage-floor { height: 22%; background: linear-gradient(to bottom, #0b0e13, #121722 40%, #04060a); }
+  .garage-floor::before { content: ""; position: absolute; left: 10%; right: 10%; top: 0; height: 60%; background: radial-gradient(50% 100% at 50% 0%, rgb(77 141 255 / .18), transparent 70%); }
+  .garage-frame { left: 3%; right: 3%; top: 15%; bottom: 25%; }
+  @media (min-width: 768px) { .garage-frame { left: 12%; right: 12%; top: 17%; bottom: 17%; } }
+  .garage-frame::before { /* pillars and lintel around the opening */
+    content: ""; position: absolute; inset: -14px -14px 0 -14px; border: 14px solid #161a21; border-bottom: 0;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06), 0 0 0 1px rgb(255 255 255 / .05), 0 30px 80px rgb(0 0 0 / .7);
+    pointer-events: none; z-index: 2;
+  }
+  .garage-header { top: -9%; height: 9%; margin: 0 -14px; background: linear-gradient(to bottom, #0c0f14, #1b2029 85%, #0a0c10); border-bottom: 1px solid rgb(255 255 255 / .08); }
+  .garage-opening { background: #020305; }
+  .garage-shutter {
+    z-index: 1;
+    background:
+      linear-gradient(90deg, rgb(0 0 0 / .55), transparent 18%, transparent 82%, rgb(0 0 0 / .55)),
+      radial-gradient(70% 50% at 50% 0%, rgb(170 190 225 / .16), transparent 70%),
+      repeating-linear-gradient(to bottom, #0b0e13 0 3px, #232a35 3px 5px, #161b23 5px 14px, #0f1319 14px 22px);
+    box-shadow: 0 18px 30px rgb(0 0 0 / .7);
+  }
+  .garage-logo { opacity: .92; filter: drop-shadow(0 2px 0 rgb(0 0 0 / .6)) contrast(1.05); mix-blend-mode: screen; }
+  .garage-rail { height: 14px; background: linear-gradient(to bottom, #2b323d, #0d1015); border-top: 1px solid rgb(255 255 255 / .18); }
+  .garage-glow { background: radial-gradient(70% 45% at 50% 0%, rgb(220 235 255 / .35), transparent 70%); mix-blend-mode: screen; }
+  .garage-title { font-size: clamp(2.1rem, 5.6vw, 5.4rem); line-height: 1; max-width: 14ch; text-shadow: 0 6px 40px rgb(0 0 0 / .7); }
+  .garage-bounce { animation: garage-bounce 1.8s ease-in-out infinite; }
+  @keyframes garage-bounce { 50% { transform: translateY(5px); } }
+  @media (prefers-reduced-motion: reduce) { .garage-bounce { animation: none; } }
+}
