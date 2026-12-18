@@ -11,9 +11,9 @@ import { pageMetadata, offerCatalogLd } from "@/lib/seo";
 
 const doc = getPage("/service-contracts/")!;
 export const metadata = pageMetadata({
-  title: "Car Service Contracts Dubai | 4 to 12 Cylinder Plans | Station One Autos",
+  title: "Car Service Contracts Dubai | Station One Autos",
   description:
-    "Car service contracts in Dubai from AED 3,999 + VAT: 60,000 km, no time limit, 5 minor and 1 major service, detailing, pickup and drop-off and 24/7 roadside assistance.",
+    "Car service contracts in Dubai from AED 3,999 + VAT: 60,000 km with no time limit, 5 minor and 1 major service. Plans for 4 to 12 cylinder cars.",
   path: "/service-contracts/",
   image: "/media/mercedes-s63-e-performance-2024-cropped-3.webp",
 });

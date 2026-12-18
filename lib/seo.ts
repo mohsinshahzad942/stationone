@@ -155,7 +155,7 @@ export function articleLd(opts: {
     datePublished: opts.published || undefined,
     dateModified: opts.modified || opts.published || undefined,
     author: opts.author
-      ? { "@type": "Person", name: opts.author.name, url: absoluteUrl(`/author/${opts.author.slug}/`) }
+      ? { "@type": "Person", name: opts.author.name, worksFor: { "@id": ORG_ID } }
       : { "@type": "Organization", "@id": ORG_ID, name: business.name },
     publisher: { "@id": ORG_ID },
     inLanguage: "en-AE",

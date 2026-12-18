@@ -19,7 +19,7 @@ const home = getPage("/")!;
 export const metadata = pageMetadata({
   title: home.title, // "Luxury Car Repair Workshop in Dubai | Station One Autos" (unchanged from the live site)
   description:
-    "Independent luxury car repair workshop in Al Quoz, Dubai. Diagnostics, servicing, engine, transmission, electrical, AC, bodywork, PPF and wrapping for BMW, Mercedes, Porsche, Range Rover, Rolls-Royce and 45+ makes.",
+    "Independent luxury car repair workshop in Al Quoz, Dubai. Servicing, diagnostics, engine, transmission, AC and bodywork for BMW, Mercedes, Porsche and more.",
   path: "/",
   image: "/og/station-one-autos-og.jpg",
 });

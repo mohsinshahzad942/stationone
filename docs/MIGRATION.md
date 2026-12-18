@@ -62,7 +62,7 @@ Page types: home 1, other 6, blog-index 1, blog 48, blog-category 3, brand-garag
 | `/brands/audi-service-dubai/` | `/brands/audi-repair-dubai/` |
 | `/brands/bmw-repair-service-dubai/` | `/brands/bmw-car-service-dubai/` |
 | `/brands/aston-martin-service-center-dubai/%20/` | `/brands/aston-martin-service-center-dubai/` |
-| `/brands/tesla-repair-dubai/Transmission-Service/` | `/brands/tesla-repair-dubai/` |
+| `/brands/tesla-repair-dubai/Transmission-Service/` | `/brands/tesla-repair-dubai/transmission-service/` |
 | `/services/expert-car-engine-repair-dubai/` | `/services/car-engine-repair-dubai/` |
 | `/services/ppf-dubai/` | `/services/paint-protection-film-dubai/` |
 | `/services/colour-ppf-dubai/` | `/services/paint-protection-film-dubai/` |

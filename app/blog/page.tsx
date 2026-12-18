@@ -2,8 +2,8 @@ import BlogIndexView from "@/components/BlogIndexView";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Car Care Journal | Repair Guides & Service Costs in Dubai | Station One Autos",
-  description: "Repair guides, service cost explainers and model-specific fault articles for Rolls-Royce, Land Rover, Mercedes-Benz and more, written by the Station One Autos workshop in Dubai.",
+  title: "Car Repair Guides & Service Costs | Station One Autos",
+  description: "Repair guides, service cost explainers and fault articles for Rolls-Royce, Land Rover, Mercedes-Benz and more, from our workshop in Al Quoz, Dubai.",
   path: "/blog/",
 });
 

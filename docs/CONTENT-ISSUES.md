@@ -30,3 +30,16 @@ These edits are applied in code (`lib/content.ts` → `editorial()`), so `conten
 6. **Battery page.** `/services/car-battery-replacement-dubai/` has the H1 "BMW Battery Replacement in Dubai" and BMW-focused copy although it is the general battery page. Kept as is for rankings; worth broadening.
 7. **Review count.** The old reviews widget showed "61 reviews". The new site shows the 9 reviews it could verify, with a link to Google, and does not publish a rating or count in structured data.
 8. **Pickup and drop-off.** The old FAQ says availability and charges depend on location; contracts include it free. The new site says exactly that.
+
+## SEO and content clean-up (December 2026)
+
+| Issue | Where | Fix |
+|---|---|---|
+| Recurring misspellings: "Recomended" (104), "Trasmission" (104), "Staion" (5), "c ommon", "engineeringdifference", "omplete", "servic", "properl", "unsecure" | Brand, service and blog pages | Corrected |
+| Pages said "seven days a week" / "7-Day Service" while the published hours are Monday to Saturday, Sunday closed | Several brand and service pages | Changed to "Monday to Saturday" / "Six-Day Service" |
+| Two legacy pages carried another brand's copy: `/brands/mazda-repair-dubai/ac-repair/` (McLaren text) and `/brands/range-rover-service-dubai/engine-repair/` (Rolls-Royce text) | Brand sub-pages | Copy moved to `/brands/mclaren-service-repair-dubai/ac-repair/` and `/brands/rolls-royce-service-dubai/engine-repair/`; old URLs 301 to the Mazda brand page and the Range Rover engine service page |
+| Author archives and the "uncategorized" blog category added no content | `/author/*`, `/blog/category/uncategorized/` | Removed; 301 to `/blog/`. Posts re-filed under Rolls-Royce, Land Rover, Mercedes-Benz and Car care tips |
+| `/brands/tesla-repair-dubai/transmission-service/` was unreachable because the redirect for the upper-case legacy URL matched it too | next.config | Routes are now case-sensitive; the upper-case URL 301s to the lower-case page |
+| Titles and meta descriptions too long, too short, duplicated, or carrying unverified claims ("20+ years", "certified", "best", "free pickup", "warranty", "24/7", "30-min") | 105+ pages | Rewritten to 30–62 / 110–160 characters without unverified claims |
+| Headings (H1) carrying the same unverified claims | 74 pages | Claim removed, service and location kept |
+| Garbled or non-English meta descriptions | Land Rover oil leak, Mercedes common problems posts | Rewritten in plain English |

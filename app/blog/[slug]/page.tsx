@@ -57,7 +57,7 @@ export default async function PostPage({ params }: Props) {
                 {author && (
                   <div>
                     <dt className="text-mist">Written by</dt>
-                    <dd className="mt-1"><Link href={`/author/${author.slug}/`} className="hover:text-champagne">{author.name}</Link></dd>
+                    <dd className="mt-1">{author.name}</dd>
                   </div>
                 )}
                 <div>

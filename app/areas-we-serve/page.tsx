@@ -10,7 +10,7 @@ import { business, fullAddress, telLink, whatsappLink } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Areas We Serve Across Dubai | Station One Autos, Al Quoz",
   description:
-    "Station One Autos is a luxury car repair workshop in Al Quoz Industrial Area 1. See the Dubai communities we regularly serve, how to reach us and how to ask about vehicle collection.",
+    "Station One Autos is a luxury car repair workshop in Al Quoz Industrial Area 1. See the Dubai areas we serve and how to ask about vehicle collection.",
   path: "/areas-we-serve/",
 });
 

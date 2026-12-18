@@ -13,6 +13,10 @@ const security = [
 const config: NextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
+  // One legacy URL differs from a live page only by letter case
+  // (/brands/tesla-repair-dubai/Transmission-Service/), so routes and
+  // redirects match the exact case.
+  experimental: { caseSensitiveRoutes: true },
   images: {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [420, 640, 828, 1080, 1280, 1600, 1920, 2560, 3840],

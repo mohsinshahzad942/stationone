@@ -176,9 +176,17 @@ export const blogCategories: Record<string, { name: string; description: string 
     name: "Auto Repair & Maintenance",
     description: "Repair guides, maintenance schedules and cost explainers written by the Station One Autos workshop team in Al Quoz, Dubai.",
   },
-  uncategorized: {
-    name: "Workshop Notes",
-    description: "Model-specific fault guides for Rolls-Royce, Land Rover, Mercedes-Benz and other vehicles we see at our Dubai workshop.",
+  "rolls-royce": {
+    name: "Rolls-Royce Guides",
+    description: "Rolls-Royce faults explained by our Al Quoz workshop: air suspension, oil and coolant leaks, warning messages and what repairs involve.",
+  },
+  "land-rover": {
+    name: "Land Rover & Range Rover Guides",
+    description: "Land Rover and Range Rover guides for Dubai owners: service intervals, warning lights, air suspension, leaks, overheating and running costs.",
+  },
+  "mercedes-benz": {
+    name: "Mercedes-Benz Guides",
+    description: "Common Mercedes-Benz problems and repair costs in Dubai: engine, transmission, electrical, AC, brakes, suspension and cooling.",
   },
   "car-care-tips": {
     name: "Car Care Tips",
