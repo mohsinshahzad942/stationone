@@ -148,10 +148,56 @@ export default function CarRing() {
     };
   }, [step]);
 
+  // Touch: native listeners so a sideways swipe turns the ring and a vertical one still scrolls the page.
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    let sx = 0, sy = 0, start = 0, axis: "x" | "y" | null = null, t0 = 0;
+    const ts = (e: TouchEvent) => {
+      const t = e.touches[0];
+      sx = t.clientX; sy = t.clientY; start = target.current; axis = null; t0 = performance.now();
+      paused.current = true;
+    };
+    const tm = (e: TouchEvent) => {
+      const t = e.touches[0];
+      const dx = t.clientX - sx, dy = t.clientY - sy;
+      if (!axis && Math.hypot(dx, dy) > 8) axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+      if (axis !== "x") return;
+      e.preventDefault();
+      drag.current = { x: sx, start, moved: true };
+      target.current = start + dx * 0.35;
+    };
+    const te = (e: TouchEvent) => {
+      if (axis === "x") {
+        const dx = (e.changedTouches[0]?.clientX ?? sx) - sx;
+        const fast = Math.abs(dx) / Math.max(1, performance.now() - t0) > 0.35;
+        let snap = Math.round(target.current / STEP) * STEP;
+        // a short flick still moves at least one car
+        if (snap === Math.round(start / STEP) * STEP && (Math.abs(dx) > 30 || fast)) snap -= Math.sign(dx) * -STEP;
+        target.current = snap;
+      }
+      axis = null;
+      paused.current = false;
+      window.setTimeout(() => (drag.current = null), 0);
+    };
+    el.addEventListener("touchstart", ts, { passive: true });
+    el.addEventListener("touchmove", tm, { passive: false });
+    el.addEventListener("touchend", te);
+    el.addEventListener("touchcancel", te);
+    return () => {
+      el.removeEventListener("touchstart", ts);
+      el.removeEventListener("touchmove", tm);
+      el.removeEventListener("touchend", te);
+      el.removeEventListener("touchcancel", te);
+    };
+  }, []);
+
   const onDown = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
     drag.current = { x: e.clientX, start: target.current, moved: false };
   };
   const onMove = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
     const d = drag.current;
     if (!d) return;
     const dx = e.clientX - d.x;
@@ -209,10 +255,13 @@ export default function CarRing() {
           className="ring-stage order-1 lg:order-2 lg:col-span-8"
           onPointerDown={onDown}
           onPointerMove={onMove}
-          onPointerUp={onUp}
-          onPointerCancel={onUp}
-          onPointerEnter={() => (paused.current = true)}
-          onPointerLeave={() => {
+          onPointerUp={(e) => e.pointerType === "mouse" && onUp()}
+          onPointerCancel={(e) => e.pointerType === "mouse" && onUp()}
+          onPointerEnter={(e) => {
+            if (e.pointerType === "mouse") paused.current = true;
+          }}
+          onPointerLeave={(e) => {
+            if (e.pointerType !== "mouse") return;
             paused.current = false;
             onUp();
           }}
