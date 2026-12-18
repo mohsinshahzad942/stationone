@@ -1,0 +1,398 @@
+{
+ "url": "/brands/genesis-workshop-dubai/",
+ "kind": "brand",
+ "title": "Genesis Workshop Dubai | Genesis Service, Repair & Diagnostics Specialists",
+ "description": "Dubai's trusted Genesis workshop offering expert repairs, servicing, ADAS calibration, EV diagnostics, OEM parts, free inspection, and pickup & delivery across Dubai.",
+ "published": "2026-06-03T12:49:46+00:00",
+ "modified": "2026-09-14T13:44:51+00:00",
+ "h1": "Genesis Workshop Dubai — Certified Specialists, Real Results",
+ "intro": [
+  {
+   "t": "p",
+   "x": "There are workshops in Dubai that will service your Genesis. And then there are workshops that actually understand it. We have spent two decades working specifically on Genesis vehicles — learning every model, every known issue, every engineering decision that makes these Korean luxury cars different from everything else on Dubai roads. When you bring your Genesis to us, you are not a walk-in customer. You are an owner who deserves straight answers, accurate diagnosis, and work done right the first time."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Free Pickup & Drop‑Off anywhere in Dubai",
+    "Full Computerized Diagnostic & Visual Inspection",
+    "Zero‑Worry Diagnostic"
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Certified Genesis technicians with model-specific training",
+    "Genuine OEM parts — sourced direct, never substituted",
+    "Free inspection with every booking, no obligation",
+    "Full digital service records maintained for your vehicle",
+    "Pickup and delivery across all Dubai areas, 7 days a week"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "heading": "Genesis Exclusive Offers – Limited Period Discounted Prices",
+   "blocks": [
+    {
+     "t": "h3",
+     "x": "20+ Years of Genesis Expertise"
+    },
+    {
+     "t": "p",
+     "x": "Two decades working exclusively on Genesis — from the original Coupe to the current GV80 and Electrified GV70. When a fault only appears under specific conditions or a standard scan cannot find the cause, that depth of experience is the difference."
+    },
+    {
+     "t": "h3",
+     "x": "Genuine OEM Parts, Always"
+    },
+    {
+     "t": "p",
+     "x": "Every part we fit meets Genesis original specification, sourced from authorised distributors. No grey-market substitutes. No cheaper alternatives without your knowledge. What was designed to be there is what we fit."
+    },
+    {
+     "t": "h3",
+     "x": "Advanced Genesis-Compatible Diagnostics"
+    },
+    {
+     "t": "p",
+     "x": "Our equipment goes beyond fault codes — interrogating individual control modules, calibrating ADAS cameras, assessing EV battery health. Genesis-specific tools mean we find the actual problem, not just the symptom."
+    },
+    {
+     "t": "h3",
+     "x": "Honest Pricing, Written Before We Start"
+    },
+    {
+     "t": "p",
+     "x": "You receive a written estimate before any work begins. We stick to it. If something additional is found, we call you first. The final invoice never exceeds what you approved. It should be standard practice. For us, it is."
+    }
+   ]
+  },
+  {
+   "heading": "Genesis Minor Service",
+   "blocks": [
+    {
+     "t": "ul",
+     "items": [
+      "Engine Oil - Fully Synthetic",
+      "Engine Oil Filter",
+      "Air Filter Service",
+      "AC Filter Service",
+      "All Fluid Top Up",
+      "120 Points Inspection",
+      "Car Wash"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Genesis Major Service - All in One Genesis Care",
+   "blocks": [
+    {
+     "t": "ul",
+     "items": [
+      "Engine Oil - Fully Synthetic",
+      "Engine Oil Filter",
+      "Air Filter Replace",
+      "AC Filter Replace",
+      "Spark Plugs Replace",
+      "Transmission Oil - Recomended Grade",
+      "Transmission Oil Filter",
+      "Trasmission Oil Pen Gasket"
+     ]
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Differential Oil - If Equipped",
+      "AC Gas Top Up",
+      "Wheel Alignment Check",
+      "Tyre Rotation - If Recommended",
+      "All Fluid Top Up",
+      "Service Reset",
+      "120 Points Inspection",
+      "Car Wash"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A Genesis Workshop That Actually Knows Genesis",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Choosing where to service your Genesis in Dubai is not a decision that should be made on price alone. A workshop that does not understand the engineering of these vehicles — the layered software architecture, the specific torque specs for the GV80 air suspension components, the calibration requirements of the G90 active noise cancellation system — can cause more damage than it repairs. We built this workshop around one premise: Genesis owners in Dubai deserve a specialist, not a generalist who happens to own a diagnostic tool. Our team has model-specific training across the full Genesis lineup. The tools we use are the same category of equipment used by Genesis dealerships. The parts we fit come from the same supply chain. What we offer that the dealership does not is genuine attention to the individual owner, honest advice on what actually needs doing, and pricing that reflects the work involved rather than the badge on the front of the building."
+    },
+    {
+     "t": "img",
+     "src": "/media/mercedes-gle-53-2020-2.webp",
+     "w": 1350,
+     "h": 1800,
+     "alt": "Mercedes GLE 53 2020 (2)"
+    }
+   ]
+  },
+  {
+   "heading": "Your Genesis Repaired in 4 Simple Steps",
+   "blocks": [
+    {
+     "t": "h3",
+     "x": "Book in 60 Seconds"
+    },
+    {
+     "t": "p",
+     "x": "Contact us by phone, WhatsApp, or the booking form on this page. Tell us your Genesis model, approximate mileage, and what you are experiencing — or simply that you are due for a service. We will confirm availability and, if needed, arrange pickup from your location anywhere in Dubai. Most bookings are confirmed within the hour."
+    },
+    {
+     "t": "h3",
+     "x": "Free Inspection"
+    },
+    {
+     "t": "p",
+     "x": "When your vehicle arrives, our technician performs a thorough inspection before any work begins. This covers the reported concern plus a systematic check of all major systems. We photograph findings and log them digitally. The inspection is free, with no obligation to proceed with any recommended work."
+    },
+    {
+     "t": "h3",
+     "x": "Written Quote & Your Approval"
+    },
+    {
+     "t": "p",
+     "x": "Based on the inspection findings, we prepare a written estimate that details exactly what needs to be done, which parts are required, and what the total cost will be. We explain every line item in plain language. You approve the work. You choose what to proceed with. Nothing happens until you say yes."
+    },
+    {
+     "t": "h3",
+     "x": "Expert Repair, Test Drive & Delivery"
+    },
+    {
+     "t": "p",
+     "x": "Work is carried out by the technician who inspected your vehicle — not handed off to a different team member. On completion, we road test the vehicle to confirm the repair is performing correctly under real driving conditions. We return your car clean, with a full digital report of everything done, and with all warranty documentation in place."
+    },
+    {
+     "t": "p",
+     "x": "Why"
+    }
+   ]
+  },
+  {
+   "heading": "Six Reasons Dubai's Genesis Owners Trust Us",
+   "blocks": [
+    {
+     "t": "h3",
+     "x": "Genesis-Only Expertise"
+    },
+    {
+     "t": "p",
+     "x": "We focus on Genesis. Not fifty brands — one. That focus translates directly into faster diagnosis, more accurate repair, and advice based on genuine model-specific knowledge rather than general automotive theory."
+    },
+    {
+     "t": "h3",
+     "x": "Transparent Pricing, Always Written"
+    },
+    {
+     "t": "p",
+     "x": "Your estimate is provided in writing before work starts. The final invoice matches it. If something changes, you hear about it before we proceed — not when you come to collect the car."
+    },
+    {
+     "t": "h3",
+     "x": "OEM Parts, No Substitutions"
+    },
+    {
+     "t": "p",
+     "x": "Every component we install meets Genesis factory specifications. We do not quietly substitute a cheaper part. If an OEM-spec part is unavailable, we tell you directly and explain the alternatives honestly"
+    },
+    {
+     "t": "h3",
+     "x": "Genuine ADAS and EV Capability"
+    },
+    {
+     "t": "p",
+     "x": "We calibrate ADAS systems after windscreen replacement, suspension work, and collision repairs. We service Electrified Genesis models with proper high-voltage competence. These are capabilities that most Dubai workshops simply do not have."
+    },
+    {
+     "t": "h3",
+     "x": "5: 7-Day Service with Pickup Across Dubai"
+    },
+    {
+     "t": "p",
+     "x": "We are open seven days a week because we understand that Genesis owners lead busy lives. Our pickup and return service covers all major Dubai communities — you do not need to rearrange your day to get your car servic"
+    },
+    {
+     "t": "h3",
+     "x": "Work Guaranteed, Every Time"
+    },
+    {
+     "t": "p",
+     "x": "All repairs and services carry a parts and labour warranty. If something we did causes an issue within the warranty period, we fix it at our cost. That accountability is the foundation of every long-term relationship we have built with Genesis owners in this city."
+    },
+    {
+     "t": "h3",
+     "x": "Genesis Models We Service – Premium Care by Station One Autos"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Genesis G70",
+      "Genesis G80",
+      "Genesis G90",
+      "Genesis Electrified G80",
+      "Genesis GV60",
+      "Genesis GV70",
+      "Genesis GV80",
+      "Genesis Electrified GV70",
+      "Genesis GV80 Coupe",
+      "Genesis GV60 Magma",
+      "Genesis Vision G",
+      "Genesis New York Concept",
+      "Genesis GV80 Concept",
+      "Genesis Essentia",
+      "Genesis Mint Concept",
+      "Genesis X Concept",
+      "Genesis G70 Shooting Brake",
+      "Genesis Neolun",
+      "Genesis X Gran Berlinetta",
+      "Genesis X Convertible",
+      "Genesis X Speedium Coupe"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Deeper Diagnosis, Fewer Return Visits",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Generic workshops diagnose Genesis vehicles the same way they diagnose every other car — which means they often resolve the symptom without finding the cause. A Genesis GV80 suspension warning that keeps returning after a sensor replacement is almost always a calibration issue, not a hardware one. Technicians who have worked on Genesis for years know this. Technicians who see one occasionally do not. Our focused experience means we identify root causes on the first visit, which saves you time, money, and the frustration of bringing the same problem back twice."
+    }
+   ]
+  },
+  {
+   "heading": "Service Advice Calibrated to Dubai, Not Europe",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Genesis service schedules are written for moderate European climates. Dubai is not that. The combination of extreme heat, dusty air intake conditions, and high-intensity AC use changes what your car needs and when. We advise every Genesis owner based on how their specific vehicle is used in UAE conditions — not by reading back the manufacturer’s handbook. That means honest, practical guidance: when to extend an interval, when to shorten it, and why."
+    }
+   ]
+  },
+  {
+   "heading": "The Electrified Genesis Difference",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Hybrid and fully electric Genesis models — the Electrified GV70 and Electrified G80 — require a fundamentally different maintenance approach. The regenerative braking system means brake pads wear at a fraction of the rate of a conventional car, but the braking system itself requires periodic inspection to ensure hydraulic components have not deteriorated from low use. Thermal management of the battery pack in Dubai’s summer temperatures is a genuine engineering concern. We address these specifics with the same depth we apply to every other Genesis system."
+    }
+   ]
+  },
+  {
+   "heading": "Complete Genesis Care Under One Roof",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "At our Genesis workshop in Dubai, we provide complete vehicle care under one roof — from routine servicing and advanced diagnostics to engine repairs, transmission work, AC servicing, suspension repairs, ADAS calibration, EV maintenance, detailing, and bodywork. Our Genesis-trained technicians use OEM parts and manufacturer-compatible equipment to keep your vehicle performing at its best, with transparent pricing, digital service records, and guaranteed workmanship on every job."
+    },
+    {
+     "t": "h3",
+     "x": "Genesis Transmission Service"
+    },
+    {
+     "t": "h3",
+     "x": "Genesis Electrical Service"
+    },
+    {
+     "t": "h3",
+     "x": "Genesis Tyre Repair Service"
+    },
+    {
+     "t": "h3",
+     "x": "Genesis Engine Service"
+    },
+    {
+     "t": "h3",
+     "x": "Genesis Carbon Fiber Works"
+    },
+    {
+     "t": "h3",
+     "x": "Genesis ECU Programming Service"
+    },
+    {
+     "t": "h3",
+     "x": "Genesis Car Lockout Service"
+    },
+    {
+     "t": "h3",
+     "x": "Genesis Wrapping"
+    },
+    {
+     "t": "h3",
+     "x": "Genesis Suspension Service"
+    },
+    {
+     "t": "h3",
+     "x": "Genesis Brake Service"
+    },
+    {
+     "t": "h3",
+     "x": "Genesis Jump Start Service"
+    },
+    {
+     "t": "h3",
+     "x": "Genesis PPF Service"
+    },
+    {
+     "t": "h3",
+     "x": "Genesis Modification Service"
+    },
+    {
+     "t": "h3",
+     "x": "Genesis Battery Replacement"
+    },
+    {
+     "t": "h3",
+     "x": "Genesis Wheel Alignment Service"
+    },
+    {
+     "t": "h3",
+     "x": "Genesis AC Repair"
+    },
+    {
+     "t": "h3",
+     "x": "Genesis Towing Service"
+    }
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Is it safe to service my Genesis at an independent workshop and not the dealership?",
+   "a": "Yes — completely safe, provided the workshop uses genuine or OEM-specification parts and has technicians trained on Genesis vehicles. Under UAE consumer protection standards, manufacturer warranties are not voided by independent specialist servicing as long as correct parts and procedures are used. We maintain full digital service records that mirror what a dealership would record. Many Genesis owners come to us specifically because the dealership experience — long wait times, high pricing, and limited transparency — does not reflect what they expect from their premium vehicle."
+  },
+  {
+   "q": "How much does Genesis service typically cost in Dubai?",
+   "a": "Pricing depends on the model, the service type, and what is found during inspection. As a general guide: a minor service on a Genesis GV70 or G80 typically falls between AED 450 and AED 750. A major service covering all fluids, filters, electronic scan, and full system check ranges from AED 1,350 to AED 2,200 depending on engine size and model year. We provide a written estimate before any work begins — so there are no surprises at collection."
+  },
+  {
+   "q": "How often should I service my Genesis in Dubai compared to the manufacturer schedule?",
+   "a": "The manufacturer’s published intervals are calibrated for temperate climates. In Dubai, we recommend treating the mileage interval as the trigger rather than the time interval — meaning if you cover 10,000 km in less than 12 months, you service at 10,000 km. For transmission fluid specifically, we advise a change at 60,000 km for Dubai drivers rather than the stated maximum, because heat significantly shortens fluid life in UAE conditions. We will advise you on this specifically based on your vehicle and how you use it."
+  },
+  {
+   "q": "Do you work on the Electrified Genesis GV70 and G80?",
+   "a": "Yes. We are equipped and trained for electric Genesis service including high-voltage battery diagnostics, regenerative braking calibration, thermal management system maintenance, and EV-specific software updates. These models have different maintenance requirements from petrol Genesis vehicles — lower brake wear, different fluid intervals, battery health monitoring as a priority — and we address all of it correctly. Not every workshop in Dubai can say the same."
+  },
+  {
+   "q": "What happens if my Genesis develops a problem after you have serviced it?",
+   "a": "All work carried out at our workshop is covered by a parts and labour warranty. If a fault appears that is related to work we completed, we will diagnose and rectify it at no charge within the warranty period. We will tell you clearly at collection what the warranty covers and for how long. Our job is not finished when you drive out of our workshop — it is finished when you are satisfied that your vehicle is performing exactly as it should."
+  },
+  {
+   "q": "Can you collect my Genesis from my home or office in Dubai?",
+   "a": "Yes. We offer a pickup and return service across all major Dubai communities including Downtown Dubai, Dubai Marina, Business Bay, Jumeirah, JVC, Motor City, Arabian Ranches, and more. A driver will collect your vehicle at a time that suits you, bring it to our workshop, and return it once the work is complete. There is no additional charge for this service within standard coverage areas. Contact us to confirm pickup availability for your location."
+  }
+ ],
+ "images": [
+  {
+   "src": "/media/mercedes-gle-53-2020-2.webp",
+   "w": 1350,
+   "h": 1800,
+   "alt": "Mercedes GLE 53 2020 (2)"
+  }
+ ]
+}

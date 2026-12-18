@@ -1,0 +1,564 @@
+{
+ "url": "/",
+ "kind": "home",
+ "title": "Luxury Car Repair Workshop in Dubai | Station One Autos",
+ "description": "Expert repair & service for BMW, Mercedes, Audi, Porsche & more in Al Quoz, Dubai. 600+ cars serviced. Call +971 58 652 2602 for a free inspection.",
+ "published": null,
+ "modified": null,
+ "h1": "Complete Auto Service & Car Repair Center in Dubai",
+ "intro": [
+  {
+   "t": "img",
+   "src": "/media/mclaren-570s-2018-station-one-autos-3.webp",
+   "w": 1800,
+   "h": 774,
+   "alt": ""
+  },
+  {
+   "t": "p",
+   "x": "From everyday cars to luxury and high-performance vehicles, Station One Autos brings car servicing, mechanical and electrical repairs, diagnostics, bodywork, detailing and vehicle protection together at our Al Quoz workshop."
+  },
+  {
+   "t": "p",
+   "x": "Whether your car needs routine maintenance, a complex repair or a new look, speak directly with our team to find the right automotive service for your vehicle."
+  },
+  {
+   "t": "ol",
+   "items": [
+    "Luxury & Multi-Brand Vehicle Care",
+    "Fault Diagnosis & Repair Estimates",
+    "Mechanical Repairs, Bodywork & Customisation"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "heading": "Vehicles at Our Al Quoz Workshop",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Take a look at the cars photographed at our Al Quoz workshop."
+    },
+    {
+     "t": "p",
+     "x": "Our portfolio includes a 2023 Lamborghini Urus, a 2018 McLaren 570S, a 2015 Porsche Macan S and a 2019 Range Rover Vogue.",
+     "links": [
+      {
+       "text": "2018 McLaren 570S",
+       "href": "/brands/mclaren-service-repair-dubai/"
+      },
+      {
+       "text": "2019 Range Rover Vogue",
+       "href": "/brands/range-rover-service-dubai/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Why Dubai Trusts Station One Autos",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "At Station One Autos, we help you understand your car’s condition, the repairs it needs and the estimated costs before you decide to proceed."
+    },
+    {
+     "t": "h3",
+     "x": "Luxury and Everyday Cars"
+    },
+    {
+     "t": "p",
+     "x": "We repair and service European, American and Japanese vehicles, including a wide range of luxury and premium car brands.",
+     "links": [
+      {
+       "text": "luxury and premium car brands",
+       "href": "/brands/"
+      }
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "Diagnosis Before Repair"
+    },
+    {
+     "t": "p",
+     "x": "We inspect reported faults to help identify the cause before recommending suitable car repair services.",
+     "links": [
+      {
+       "text": "car repair services",
+       "href": "/services/"
+      }
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "Clear Repair Estimates"
+    },
+    {
+     "t": "p",
+     "x": "Discuss the required parts, labour and estimated costs with our team before approving the work."
+    },
+    {
+     "t": "h3",
+     "x": "Convenient Al Quoz Location"
+    },
+    {
+     "t": "p",
+     "x": "Visit our car repair workshop on 18th Street, Al Quoz Industrial Area 1, Dubai."
+    }
+   ]
+  },
+  {
+   "heading": "Car Repairs and Auto Services in Dubai",
+   "blocks": [
+    {
+     "t": "img",
+     "src": "/media/engine-repair-dubai-infinity-station-one-autos.webp",
+     "w": 612,
+     "h": 408,
+     "alt": "Engine Repair Dubai-Infinity-Station One Autos"
+    },
+    {
+     "t": "h3",
+     "x": "Car Transmission Repair"
+    },
+    {
+     "t": "img",
+     "src": "/media/ecu-programming-station-one-autos.webp",
+     "w": 612,
+     "h": 408,
+     "alt": "Car Computer Programming Dubai"
+    },
+    {
+     "t": "h3",
+     "x": "Car Electrical Services"
+    },
+    {
+     "t": "h3",
+     "x": "Car Tyre Repair"
+    },
+    {
+     "t": "h3",
+     "x": "Car Engine Repair"
+    },
+    {
+     "t": "h3",
+     "x": "Carbon Fiber Works"
+    },
+    {
+     "t": "h3",
+     "x": "ECU Programming Service"
+    }
+   ]
+  },
+  {
+   "heading": "Car Wrapping",
+   "blocks": [
+    {
+     "t": "h3",
+     "x": "Suspension Repair Works"
+    },
+    {
+     "t": "h3",
+     "x": "Brake Service"
+    },
+    {
+     "t": "h3",
+     "x": "Jump Start Service"
+    },
+    {
+     "t": "h3",
+     "x": "PPF Service"
+    },
+    {
+     "t": "img",
+     "src": "/media/mclaren-570s-2018-station-one-autos-2.webp",
+     "w": 612,
+     "h": 408,
+     "alt": "McLaren 570s 2018-Station One Autos (2)"
+    },
+    {
+     "t": "h3",
+     "x": "Car Modification Service"
+    },
+    {
+     "t": "h3",
+     "x": "Car Battery Replacement"
+    },
+    {
+     "t": "h3",
+     "x": "Wheel Alignment Service"
+    },
+    {
+     "t": "img",
+     "src": "/media/mercedes-c200-2019-station-one-autos-3.webp",
+     "w": 612,
+     "h": 408,
+     "alt": "Mercedes C200 2019-Station One Autos (3)"
+    },
+    {
+     "t": "h3",
+     "x": "Car AC Repair"
+    },
+    {
+     "t": "h3",
+     "x": "Car Towing Service"
+    },
+    {
+     "t": "img",
+     "src": "/media/body-detailing-bentley-station-one-autos-1.webp",
+     "w": 612,
+     "h": 408,
+     "alt": "Body Detailing-Bentley-Station One Autos (1)"
+    }
+   ]
+  },
+  {
+   "heading": "Car Maintenance and Service Contracts",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "If you want to plan your servicing costs in advance, compare our car maintenance contracts by engine size.",
+     "links": [
+      {
+       "text": "car maintenance contracts",
+       "href": "/service-contracts/"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Check what each package includes, its kilometre limit, the price including applicable VAT and any exclusions before choosing a contract."
+    },
+    {
+     "t": "p",
+     "x": "Contact our team to confirm vehicle eligibility and current pricing."
+    }
+   ]
+  },
+  {
+   "heading": "What is Wrong With Your Car?",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Use these common symptoms to decide what to discuss with our workshop."
+    },
+    {
+     "t": "h3",
+     "x": "Dashboard Warning Lights"
+    },
+    {
+     "t": "h3",
+     "x": "Electrical and Starting Issues"
+    },
+    {
+     "t": "h3",
+     "x": "Air Conditioning Problems"
+    },
+    {
+     "t": "h3",
+     "x": "Engine Performance Problems"
+    },
+    {
+     "t": "h3",
+     "x": "Braking and Steering Concerns"
+    },
+    {
+     "t": "h3",
+     "x": "Bodywork and Paint Protection"
+    },
+    {
+     "t": "img",
+     "src": "/media/mclaren-570s-2018-station-one-autos-1.webp",
+     "w": 1350,
+     "h": 1800,
+     "alt": "Mclaren repair service dubai"
+    }
+   ]
+  },
+  {
+   "heading": "What to Expect When You Visit Our Workshop",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Start by telling us your vehicle’s make, model and the problem you are experiencing. Our team can help you choose the appropriate inspection or service."
+    },
+    {
+     "t": "p",
+     "x": "Once your vehicle has been inspected, discuss the recommended work, estimated costs and expected completion time before giving your approval."
+    },
+    {
+     "t": "p",
+     "x": "From scheduled car maintenance to more complex automotive repairs, we are here to help you understand the next steps and what to expect when collecting your vehicle.",
+     "links": [
+      {
+       "text": "scheduled car maintenance",
+       "href": "/services/car-service-dubai/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Your Local Auto Workshop, Serving Customers Across Dubai",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Based in Al Quoz Industrial Area 1, Station One Autos welcomes motorists from across Dubai for car repairs, diagnostics, maintenance, bodywork and detailing. Explore our automotive services to find the right service for your vehicle.",
+     "links": [
+      {
+       "text": "automotive services",
+       "href": "/services/"
+      }
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "Near Our Workshop"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Al Quoz Industrial Area 1",
+      "Al Barsha",
+      "Al Safa",
+      "Al Manara",
+      "Umm Al Sheif",
+      "Umm Suqeim",
+      "Al Wasl",
+      "Al Sufouh"
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "Central Dubai"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Downtown Dubai",
+      "Business Bay",
+      "Jumeirah",
+      "Al Satwa",
+      "Sheikh Zayed Road",
+      "Deira"
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "Marina & Emirates Living"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Dubai Marina",
+      "Palm Jumeirah",
+      "Jumeirah Lake Towers (JLT)",
+      "Emirates Hills",
+      "The Springs",
+      "The Meadows",
+      "Jumeirah Park"
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "Residential Communities"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Dubai Hills Estate",
+      "Jumeirah Village Circle (JVC)",
+      "Motor City",
+      "Dubai Sports City",
+      "Arabian Ranches",
+      "Dubai Investments Park (DIP)",
+      "Jumeirah Golf Estates",
+      "DAMAC Hills"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Contact our team to discuss your vehicle and arrange an appointment."
+    }
+   ]
+  },
+  {
+   "heading": "Why Dubai Trusts Station One Autos",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Dubai’s summer heat, dust and heavy traffic can put extra strain on your car’s cooling system, battery, tyres and air conditioning."
+    },
+    {
+     "t": "p",
+     "x": "If a fault appears, note when it happens. A car that overheats in traffic may need different checks from one that overheats at motorway speeds."
+    },
+    {
+     "t": "h3",
+     "x": "What Should You Tell Your Mechanic?"
+    },
+    {
+     "t": "p",
+     "x": "Before you visit, note when the problem started and whether it happens when starting, accelerating, braking or after a long drive."
+    },
+    {
+     "t": "p",
+     "x": "Bring your mileage in kilometres, service history and a photo of any dashboard warning. If another garage has checked the car, bring its report or estimate."
+    },
+    {
+     "t": "p",
+     "x": "These details help the mechanic decide which checks to make first."
+    },
+    {
+     "t": "h3",
+     "x": "When Should You Arrange a Vehicle Inspection?"
+    },
+    {
+     "t": "p",
+     "x": "Book an inspection if you notice loss of power, unusual vibrations, fluid leaks or changes in steering."
+    },
+    {
+     "t": "p",
+     "x": "For serious overheating, oil pressure warnings or significant braking problems, stop driving when it is safe to do so and seek professional assistance."
+    },
+    {
+     "t": "h3",
+     "x": "Choosing the Right Automotive Service"
+    },
+    {
+     "t": "p",
+     "x": "If your car is due for routine maintenance, book a car service. For oil leaks, overheating or loss of power, see our engine repair page. For starting problems or electrical warnings, see our electrical repair page. For gear changes that feel delayed or rough, see our transmission repair page.",
+     "links": [
+      {
+       "text": "car service",
+       "href": "/services/car-service-dubai/"
+      },
+      {
+       "text": "engine repair page",
+       "href": "/services/car-engine-repair-dubai/"
+      },
+      {
+       "text": "electrical repair page",
+       "href": "/services/car-electrical-repair-dubai/"
+      },
+      {
+       "text": "transmission repair page",
+       "href": "/services/car-transmission-repair-dubai/"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "For dents, scratched paint or damaged panels, visit our auto body shop page.",
+     "links": [
+      {
+       "text": "auto body shop page",
+       "href": "/services/auto-body-shop-dubai/"
+      }
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "Before Approving Repairs"
+    },
+    {
+     "t": "p",
+     "x": "Before approving repairs, ask what caused the fault, which parts need replacing and whether further tests are needed. Check the labour and parts costs, whether VAT is included, the expected completion date and any warranty terms."
+    },
+    {
+     "t": "p",
+     "x": "Contact Station One Autos before visiting if you need help choosing a service.",
+     "links": [
+      {
+       "text": "Contact Station One Autos",
+       "href": "/contact/"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "What services does Station One Autos provide?",
+   "a": "We offer mechanical and electrical repairs, vehicle diagnostics, car servicing, AC repairs, bodywork, detailing and vehicle protection."
+  },
+  {
+   "q": "Do you repair luxury cars in Dubai?",
+   "a": "Yes. Our workshop handles a range of luxury and premium vehicles, including BMW, Mercedes-Benz, Porsche, Range Rover, Bentley and other leading makes."
+  },
+  {
+   "q": "How much does car repair cost in Dubai?",
+   "a": "There is no fixed price for every repair. The cost depends on your car, the fault, parts and labour. An inspection may be needed before we can give an estimate."
+  },
+  {
+   "q": "Can I bring my car in for diagnostics only?",
+   "a": "Contact us to book a diagnostic inspection and ask about the charge. Tell us which warning lights or symptoms you have noticed."
+  },
+  {
+   "q": "How long does a car repair take?",
+   "a": "It depends on the fault, the tests needed and whether parts are available. Ask our team for an estimated completion time after inspection."
+  },
+  {
+   "q": "Do you provide regular car servicing?",
+   "a": "Yes. See our car service and maintenance page for routine servicing and available options."
+  },
+  {
+   "q": "Do you offer car pickup and delivery?",
+   "a": "Contact us with your location to check pickup and delivery availability and any charges."
+  },
+  {
+   "q": "Is there a warranty on car repairs?",
+   "a": "Ask our team whether your repair and replacement parts are covered, for how long and under what conditions."
+  },
+  {
+   "q": "How can I book a workshop appointment?",
+   "a": "Call or WhatsApp +971 58 652 2602, or send a booking enquiry through our website. Include your car model, year and the problem you need help with."
+  }
+ ],
+ "images": [
+  {
+   "src": "/media/mclaren-570s-2018-station-one-autos-3.webp",
+   "w": 1800,
+   "h": 774,
+   "alt": ""
+  },
+  {
+   "src": "/media/engine-repair-dubai-infinity-station-one-autos.webp",
+   "w": 612,
+   "h": 408,
+   "alt": "Engine Repair Dubai-Infinity-Station One Autos"
+  },
+  {
+   "src": "/media/ecu-programming-station-one-autos.webp",
+   "w": 612,
+   "h": 408,
+   "alt": "Car Computer Programming Dubai"
+  },
+  {
+   "src": "/media/mclaren-570s-2018-station-one-autos-2.webp",
+   "w": 612,
+   "h": 408,
+   "alt": "McLaren 570s 2018-Station One Autos (2)"
+  },
+  {
+   "src": "/media/mercedes-c200-2019-station-one-autos-3.webp",
+   "w": 612,
+   "h": 408,
+   "alt": "Mercedes C200 2019-Station One Autos (3)"
+  },
+  {
+   "src": "/media/body-detailing-bentley-station-one-autos-1.webp",
+   "w": 612,
+   "h": 408,
+   "alt": "Body Detailing-Bentley-Station One Autos (1)"
+  },
+  {
+   "src": "/media/mclaren-570s-2018-station-one-autos-1.webp",
+   "w": 1350,
+   "h": 1800,
+   "alt": "Mclaren repair service dubai"
+  }
+ ]
+}

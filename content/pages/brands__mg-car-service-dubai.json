@@ -1,0 +1,523 @@
+{
+ "url": "/brands/mg-car-service-dubai/",
+ "kind": "brand",
+ "title": "MG Car Service Dubai | MG Repair Center in Al Quoz",
+ "description": "Book MG car service in Dubai at Station One Autos, Al Quoz. MG minor and major servicing, diagnostics and mechanical repairs. Call +971 58 652 2602.",
+ "published": "2026-04-29T14:25:21+00:00",
+ "modified": "2026-12-12T07:46:48+00:00",
+ "h1": "MG Car Service & Repair in Dubai",
+ "intro": [
+  {
+   "t": "p",
+   "x": "Station One Autos provides MG car servicing, mechanical repairs and vehicle diagnostics in Al Quoz, Dubai. Whether your MG is due for routine maintenance or has an engine, gearbox, air conditioning or electrical fault, our workshop can inspect the vehicle and advise on the required work.",
+   "links": [
+    {
+     "text": "Station One Autos",
+     "href": "/"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Contact us with your MG model, mileage and service requirements for a quotation or repair appointment."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "MG Minor and Major Service",
+    "MG Engine and Gearbox Repair",
+    "MG AC and Electrical Repair",
+    "MG Brake and Suspension Repair",
+    "Vehicle Inspection and Diagnostics"
+   ]
+  },
+  {
+   "t": "h3",
+   "x": "Fault Diagnosis"
+  },
+  {
+   "t": "p",
+   "x": "Mechanical and electrical checks to identify the cause of reported vehicle problems."
+  },
+  {
+   "t": "h3",
+   "x": "Correct Parts and Fluids"
+  },
+  {
+   "t": "p",
+   "x": "Parts, engine oils and fluids selected according to your MG’s specifications."
+  },
+  {
+   "t": "h3",
+   "x": "Service and Repair Quotations"
+  },
+  {
+   "t": "p",
+   "x": "Details of the required work, replacement parts and estimated labour charges before repair approval."
+  },
+  {
+   "t": "h3",
+   "x": "Al Quoz Workshop"
+  },
+  {
+   "t": "p",
+   "x": "MG servicing and repair appointments at our workshop in Al Quoz Industrial Area 1, Dubai."
+  },
+  {
+   "t": "h3",
+   "x": "MG Service and Repair Work at Station One Autos"
+  },
+  {
+   "t": "p",
+   "x": "View MG vehicle inspections, maintenance and repair work carried out at our Al Quoz workshop."
+  },
+  {
+   "t": "h3",
+   "x": "Common MG Problems We Diagnose and Repair"
+  },
+  {
+   "t": "p",
+   "x": "If your MG develops unusual noises, warning lights, starting difficulties or reduced engine performance, the affected system needs inspection before repairs are recommended."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "MG Engine Problems",
+    "MG Gearbox Problems",
+    "MG Engine Overheating",
+    "MG AC Not Cooling",
+    "MG DCT Gearbox Juddering",
+    "MG Suspension Noise",
+    "MG Brake Problems",
+    "MG Electrical Faults",
+    "MG Turbocharger Faults",
+    "MG Engine Oil Leaks",
+    "MG Battery Problems",
+    "MG ECU and Sensor Faults",
+    "MG Coolant Leaks",
+    "MG Wheel Alignment Problems"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "heading": "50% Off - Limited Time Offer",
+   "blocks": [
+    {
+     "t": "ul",
+     "items": [
+      "Engine Oil - Fully Synthetic",
+      "Engine Oil Filter",
+      "Air Filter Service",
+      "AC Filter Service",
+      "All Fluid Top Up",
+      "120 Points Inspection",
+      "Car Wash"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "MG Major Service - All in One Mercedes Care",
+   "blocks": [
+    {
+     "t": "ul",
+     "items": [
+      "Engine Oil - Fully Synthetic",
+      "Engine Oil Filter",
+      "Air Filter Replace",
+      "AC Filter Replace",
+      "Spark Plugs Replace",
+      "Transmission Oil - Recomended Grade",
+      "Transmission Oil Filter",
+      "Trasmission Oil Pen Gasket"
+     ]
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Differential Oil - If Equipped",
+      "AC Gas Top Up",
+      "Wheel Alignment Check",
+      "Tyre Rotation - If Recommended",
+      "All Fluid Top Up",
+      "Service Reset",
+      "120 Points Inspection",
+      "Car Wash"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "MG Maintenance for Dubai’s Heat and Driving Conditions",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "High temperatures and dusty roads in Dubai can affect your MG’s air filters, battery, cooling system and air conditioning."
+    },
+    {
+     "t": "p",
+     "x": "A blocked air filter can restrict airflow, while coolant leaks and cooling fan faults can cause the engine temperature to rise. Turbocharged MG engines also require the correct oil grade to maintain engine and turbocharger lubrication."
+    },
+    {
+     "t": "p",
+     "x": "If your MG is due for maintenance, our car oil change service can be arranged according to the oil specification required for your vehicle."
+    },
+    {
+     "t": "p",
+     "x": "Check the maintenance schedule in your owner’s manual and bring any previous service records when visiting our workshop."
+    },
+    {
+     "t": "img",
+     "src": "/media/mg-repair-dubai-station-one-autos-4.webp",
+     "w": 1108,
+     "h": 1108,
+     "alt": "MG Mechanic Dubai"
+    }
+   ]
+  },
+  {
+   "heading": "Book Your Service",
+   "blocks": [
+    {
+     "t": "h3",
+     "x": "Book Your Collection"
+    },
+    {
+     "t": "p",
+     "x": "Share your MG model, mileage and the work required."
+    },
+    {
+     "t": "h3",
+     "x": "Vehicle Inspection"
+    },
+    {
+     "t": "p",
+     "x": "Check the vehicle and investigate any reported faults."
+    },
+    {
+     "t": "h3",
+     "x": "Repair Quotation"
+    },
+    {
+     "t": "p",
+     "x": "Discuss the required parts, labour and repair options."
+    },
+    {
+     "t": "h3",
+     "x": "Repair and Handover"
+    },
+    {
+     "t": "p",
+     "x": "Complete the approved work and carry out relevant final checks."
+    }
+   ]
+  },
+  {
+   "heading": "What to Expect When Servicing Your MG",
+   "blocks": [
+    {
+     "t": "h3",
+     "x": "Model-Specific Maintenance"
+    },
+    {
+     "t": "p",
+     "x": "Service requirements differ between MG models, engines and gearbox types."
+    },
+    {
+     "t": "h3",
+     "x": "Fault Investigation"
+    },
+    {
+     "t": "p",
+     "x": "Warning lights, noises and performance problems require testing before parts are replaced."
+    },
+    {
+     "t": "h3",
+     "x": "Parts Compatibility"
+    },
+    {
+     "t": "p",
+     "x": "Replacement components must match the vehicle's model, production year and specifications."
+    },
+    {
+     "t": "h3",
+     "x": "Repair Cost Approval"
+    },
+    {
+     "t": "p",
+     "x": "Review the proposed work and estimated charges before authorising additional repairs."
+    },
+    {
+     "t": "h3",
+     "x": "Service Records"
+    },
+    {
+     "t": "p",
+     "x": "Keep records of completed maintenance, replaced parts and vehicle mileage."
+    },
+    {
+     "t": "h3",
+     "x": "Appointment and Collection"
+    },
+    {
+     "t": "p",
+     "x": "Contact our workshop to confirm booking availability and vehicle collection arrangements."
+    }
+   ]
+  },
+  {
+   "heading": "MG Models We Service – Premium Care by Station One Autos",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Maintenance requirements vary across MG saloons, SUVs and pickup trucks. The correct parts, fluids and repair procedures depend on the vehicle’s engine, gearbox and production year."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "MG ZS",
+      "MG ZS EV",
+      "MG HS",
+      "MG HS Plus EV",
+      "MG 5",
+      "MG 6",
+      "MG RX5",
+      "MG RX8",
+      "MG 3",
+      "MG 4 EV",
+      "MG One",
+      "MG GT",
+      "MG 7",
+      "MG Extender",
+      "MG VS HEV",
+      "MG EHS (Plug-in Hybrid)",
+      "MG Cyberster",
+      "MG 360",
+      "MG 550",
+      "MG 750",
+      "MG Marvel R Electric"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "MG Service Cost in Dubai",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "The cost of servicing an MG depends on the model, engine oil capacity, mileage and maintenance items due. A minor service normally costs less than a major service involving additional filters or fluid replacements."
+    },
+    {
+     "t": "p",
+     "x": "Send us your vehicle details for a quotation in AED covering the required parts and labour. Additional repair costs should be agreed before work begins."
+    }
+   ]
+  },
+  {
+   "heading": "Independent MG Garage or Authorised Dealer?",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "An independent garage is an option for MG owners who need routine maintenance or mechanical repairs outside the dealership. Compare service inclusions, parts, labour charges and repair warranty terms before booking."
+    },
+    {
+     "t": "p",
+     "x": "If your vehicle is still under the manufacturer’s warranty, check the conditions with your MG distributor before arranging independent servicing."
+    }
+   ]
+  },
+  {
+   "heading": "Genuine MG Parts and Replacement Options",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Replacement parts must match your MG’s model, engine, production year and technical specifications. Genuine parts and suitable aftermarket alternatives may differ in price, availability and warranty coverage."
+    },
+    {
+     "t": "p",
+     "x": "Before approving repairs, check which parts will be installed, their cost and the applicable warranty terms. The cheapest replacement is not always the most suitable option."
+    },
+    {
+     "t": "h3",
+     "x": "Complete MG Care Under One Roof"
+    },
+    {
+     "t": "h3",
+     "x": "MG Transmission Service"
+    },
+    {
+     "t": "h3",
+     "x": "MG Electrical Service"
+    },
+    {
+     "t": "h3",
+     "x": "MG Tyre Repair Service"
+    },
+    {
+     "t": "h3",
+     "x": "MG Engine Service"
+    },
+    {
+     "t": "h3",
+     "x": "MG Carbon Fiber Works"
+    },
+    {
+     "t": "h3",
+     "x": "MG ECU Programming Service"
+    },
+    {
+     "t": "h3",
+     "x": "MG Car Lockout Service"
+    },
+    {
+     "t": "h3",
+     "x": "MG Wrapping"
+    },
+    {
+     "t": "h3",
+     "x": "MG Suspension Service"
+    },
+    {
+     "t": "h3",
+     "x": "MG Brake Service"
+    },
+    {
+     "t": "h3",
+     "x": "MG Jump Start Service"
+    },
+    {
+     "t": "h3",
+     "x": "MG PPF Service"
+    },
+    {
+     "t": "h3",
+     "x": "MG Modification Service"
+    },
+    {
+     "t": "h3",
+     "x": "MG Battery Replacement"
+    },
+    {
+     "t": "h3",
+     "x": "MG Wheel Alignment Service"
+    },
+    {
+     "t": "h3",
+     "x": "MG AC Repair"
+    },
+    {
+     "t": "h3",
+     "x": "MG Towing Service"
+    },
+    {
+     "t": "h3",
+     "x": "MG Auto Body Shop"
+    },
+    {
+     "t": "h3",
+     "x": "MG DCT, CVT and Automatic Transmission"
+    },
+    {
+     "t": "p",
+     "x": "MG vehicles use different transmission systems depending on the model, engine and production year. Dual-clutch transmissions, CVTs and conventional automatic gearboxes have different operating characteristics and maintenance requirements."
+    },
+    {
+     "t": "p",
+     "x": "Juddering, delayed gear engagement and irregular acceleration do not always indicate internal gearbox damage. Our gearbox repair service can be arranged to investigate the reported symptoms and determine the required work."
+    },
+    {
+     "t": "h3",
+     "x": "MG Turbocharger and Intake System Faults"
+    },
+    {
+     "t": "p",
+     "x": "Reduced acceleration in a turbocharged MG may result from air leaks, boost control faults or turbocharger wear. Checking intake hoses, pressure readings and stored fault codes helps identify the affected component before replacement."
+    },
+    {
+     "t": "h3",
+     "x": "MG GCC and Imported Vehicle Specifications"
+    },
+    {
+     "t": "p",
+     "x": "MG vehicles sold in different markets may have different engines, electronic systems and component specifications. The vehicle identification number (VIN), engine code and production year help identify suitable replacement parts and maintenance fluids."
+    },
+    {
+     "t": "h3",
+     "x": "Used MG Inspection Before Purchase"
+    },
+    {
+     "t": "p",
+     "x": "Before buying a used MG, check its service history, engine starting, gearbox operation, underbody condition and air conditioning performance."
+    },
+    {
+     "t": "p",
+     "x": "A pre-purchase car inspection can help identify existing mechanical faults and overdue maintenance before you complete the purchase."
+    }
+   ]
+  },
+  {
+   "heading": "Book Your MG Service in Dubai",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Contact Station One Autos with your MG model, mileage and service requirements to arrange an inspection or request a repair quotation."
+    },
+    {
+     "t": "p",
+     "x": "Call or WhatsApp: +971 58 652 2602"
+    },
+    {
+     "t": "p",
+     "x": "Workshop: 18th Street, Al Quoz Industrial Area 1, Dubai."
+    }
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "How much does an MG service cost in Dubai?",
+   "a": "MG servicing costs depend on the model, mileage and maintenance required. Contact us with your vehicle details for a quotation in AED."
+  },
+  {
+   "q": "How often should I service my MG in the UAE?",
+   "a": "Follow the service intervals listed in your MG owner’s manual or service booklet. Maintenance requirements vary by model and powertrain."
+  },
+  {
+   "q": "Can I service my MG outside the dealership?",
+   "a": "Yes. However, if your vehicle is covered by a manufacturer warranty or service contract, check the applicable conditions before using an independent workshop."
+  },
+  {
+   "q": "Why is my MG gearbox jerking?",
+   "a": "Possible causes include clutch wear, transmission control faults, engine misfiring or other mechanical problems. The gearbox type and reported symptoms help determine the required diagnostic checks."
+  },
+  {
+   "q": "Why is my MG engine overheating?",
+   "a": "Coolant leaks, thermostat faults, damaged water pumps and cooling fan problems can cause overheating. Stop driving safely if the engine temperature warning appears and arrange an inspection."
+  },
+  {
+   "q": "Why is my MG AC not cooling?",
+   "a": "Refrigerant loss, compressor faults, restricted condenser airflow and electrical problems can reduce AC performance. Testing is needed to identify the cause."
+  },
+  {
+   "q": "Can I book an MG service on the same day?",
+   "a": "Same-day appointments depend on workshop availability, the required work and replacement parts. Call our team to confirm availability."
+  },
+  {
+   "q": "Do you service MG electric vehicles?",
+   "a": "Contact our workshop with your MG model and the work required. High-voltage vehicle repairs require suitable equipment and trained technicians."
+  },
+  {
+   "q": "Where is Station One Autos located?",
+   "a": "18th Street, Al Quoz Industrial Area 1, Dubai, UAE. Call +971 58 652 2602 to book your MG service."
+  }
+ ],
+ "images": [
+  {
+   "src": "/media/mg-repair-dubai-station-one-autos-4.webp",
+   "w": 1108,
+   "h": 1108,
+   "alt": "MG Mechanic Dubai"
+  }
+ ]
+}

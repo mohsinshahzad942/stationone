@@ -1,0 +1,122 @@
+{
+ "url": "/services/computer-diagnostics-dubai/",
+ "kind": "service",
+ "isNew": true,
+ "title": "Car Computer Diagnostics Dubai | Fault Code & Live Data Checks | Station One Autos",
+ "description": "Car computer diagnostics in Al Quoz, Dubai. Fault-code scanning, live data and hands-on checks to find the real cause of warning lights before any part is replaced.",
+ "h1": "Car Computer Diagnostics in Dubai",
+ "intro": [
+  {
+   "t": "p",
+   "x": "A warning light tells you that a control unit has seen something outside its limits. It rarely tells you which part has failed. Computer diagnostics at Station One Autos combine a full scan of the car's control units with live data and a physical inspection, so the fault is understood before anything is replaced."
+  },
+  {
+   "t": "p",
+   "x": "We diagnose luxury, premium and everyday vehicles at our workshop on 18th Street, Al Quoz Industrial Area 1, and explain the findings in plain language with a clear quote for any repair."
+  }
+ ],
+ "sections": [
+  {
+   "heading": "When to book a diagnostic check",
+   "blocks": [
+    {
+     "t": "ul",
+     "items": [
+      "A warning light that stays on, flashes or returns after being cleared",
+      "Loss of power, limp mode or a rough idle",
+      "Harsh, delayed or erratic gear changes",
+      "Electrical faults: dead battery overnight, flickering displays, features that stop working",
+      "Air suspension, ABS, stability control or steering warnings",
+      "Before buying a used car, or after another workshop could not find the cause"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A flashing engine light, an oil pressure warning or a red temperature warning are reasons to stop driving as soon as it is safe and arrange recovery."
+    }
+   ]
+  },
+  {
+   "heading": "How we diagnose a fault",
+   "blocks": [
+    {
+     "t": "h3",
+     "x": "1. Full system scan"
+    },
+    {
+     "t": "p",
+     "x": "We read stored and pending fault codes from every control unit the car carries, not only the engine, and record them before anything is cleared."
+    },
+    {
+     "t": "h3",
+     "x": "2. Live data"
+    },
+    {
+     "t": "p",
+     "x": "Codes point to a circuit or a system. Live sensor data, such as fuel trims, temperatures, pressures and voltages, shows how that system is actually behaving while the car runs."
+    },
+    {
+     "t": "h3",
+     "x": "3. Physical checks"
+    },
+    {
+     "t": "p",
+     "x": "Wiring, connectors, fluid levels, leaks, vacuum lines and mechanical wear are checked by hand. Many electronic faults turn out to have a simple mechanical cause."
+    },
+    {
+     "t": "h3",
+     "x": "4. Findings and quote"
+    },
+    {
+     "t": "p",
+     "x": "You receive an explanation of what we found, what we recommend and what it will cost. Nothing is repaired until you approve it."
+    }
+   ]
+  },
+  {
+   "heading": "Why a code alone isn't a diagnosis",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "The same fault code can have several causes. A lean-mixture code may come from a vacuum leak, a weak fuel pump or a faulty sensor. Replacing the part named in the code description is the most common way money is wasted on modern cars."
+    },
+    {
+     "t": "p",
+     "x": "Luxury vehicles add another layer: many components must be coded or adapted to the car after fitting, and some faults are caused by software rather than hardware. Where that applies, our ECU programming and car programming services continue the work."
+    }
+   ]
+  },
+  {
+   "heading": "Diagnostics in Dubai conditions",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Sustained summer heat, dust and stop-start traffic put particular stress on cooling systems, batteries, AC compressors and transmission fluid. We look at the operating temperatures and charging data that matter most in these conditions, not only at the reported fault."
+    }
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "How long does a car computer diagnostic take?",
+   "a": "It depends on the fault. A straightforward scan and assessment is quicker than an intermittent problem that needs a road test or further component checks. We will tell you what is involved before going further."
+  },
+  {
+   "q": "Will you clear the warning light?",
+   "a": "We record the codes first, then clear them only as part of the diagnosis or after the repair. Clearing a light without fixing the cause usually means it comes back."
+  },
+  {
+   "q": "Do you diagnose all car brands?",
+   "a": "We diagnose European, American, Japanese and Korean vehicles, including Rolls-Royce, Bentley, Mercedes-Benz, BMW, Porsche, Range Rover, Ferrari, McLaren and Lamborghini. See the brands page for the full list."
+  },
+  {
+   "q": "Is Station One Autos a dealer?",
+   "a": "No. Station One Autos is an independent workshop. We are not authorised by any vehicle manufacturer."
+  },
+  {
+   "q": "Do I have to repair the car with you after the diagnosis?",
+   "a": "No. You receive the findings and a quote, and the decision is yours."
+  }
+ ],
+ "images": []
+}

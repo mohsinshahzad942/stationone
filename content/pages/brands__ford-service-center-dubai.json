@@ -1,0 +1,352 @@
+{
+ "url": "/brands/ford-service-center-dubai/",
+ "kind": "brand",
+ "title": "Ford Service Center Dubai | Certified Technicians & Genuine Parts — Station One Autos",
+ "description": "Station One Autos is Dubai's trusted Ford specialist workshop. Certified technicians, genuine OEM parts, free pickup & delivery, and prices 30–40% below dealership rates. Book your Ford service in Dubai today—minor service from AED 299.",
+ "published": "2026-04-29T11:46:04+00:00",
+ "modified": "2026-12-17T11:51:22+00:00",
+ "h1": "Ford Service Center in Dubai — Certified Technicians, Genuine Parts & Free Pickup",
+ "intro": [
+  {
+   "t": "p",
+   "x": "Your Ford deserves more than guesswork. At our fully equipped Ford workshop in Dubai, every service is carried out by certified Ford technicians using genuine OEM parts and manufacturer-approved techniques. Whether you drive a Ford Explorer, Ranger, Mustang, F-150, or Transit — we handle every model with precision. No hidden charges. No unnecessary work. Just honest, professional Ford car service in Dubai that keeps your warranty intact and your car road-ready.",
+   "links": [
+    {
+     "text": "workshop in Dubai",
+     "href": "/"
+    }
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Certified Ford-Trained Technicians",
+    "Genuine Parts with Manufacturer Warranty",
+    "Free Car Pickup & Delivery Across Dubai",
+    "Transparent Estimates — Pay Only If Work Is Approved",
+    "Honest Video Inspection Report Shared Before Any Job"
+   ]
+  },
+  {
+   "t": "h3",
+   "x": "Premium Quality, Every Time"
+  },
+  {
+   "t": "p",
+   "x": "Every Ford serviced at our Dubai workshop meets manufacturer-grade standards. We use only genuine or OEM-equivalent parts, the correct Ford-specified oils, and follow Ford's official maintenance procedures — because your car was built to a standard, and so are we."
+  },
+  {
+   "t": "h3",
+   "x": "Ford-Certified Expertise"
+  },
+  {
+   "t": "p",
+   "x": "Our technicians are not generalists — they are Ford specialists. With dedicated experience across the full Ford lineup including Raptor, Everest, Bronco, Taurus, and Territory, our team understands the specific engineering behind every Ford model sold in the UAE."
+  },
+  {
+   "t": "h3",
+   "x": "Reliable, On-Time Service"
+  },
+  {
+   "t": "p",
+   "x": "We know your time matters. Our Ford service center in Dubai operates on a transparent appointment system with realistic timeframes. Minor services are completed in under 90 minutes. We communicate every step — before, during, and after."
+  },
+  {
+   "t": "h3",
+   "x": "Full Transparency"
+  },
+  {
+   "t": "p",
+   "x": "A written quote before any work. You approve every job first. The price you approve is the price you pay."
+  },
+  {
+   "t": "h3",
+   "x": "Common Ford Problems We Diagnose and Repair in Dubai"
+  },
+  {
+   "t": "p",
+   "x": "Station One Autos diagnoses and repairs Ford engine, transmission, cooling, electrical and suspension faults across EcoBoost, PowerShift and other Ford systems."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Ford Transmission Jerking and Gear Shifting",
+    "Ford EcoBoost Engine Faults",
+    "Ford PowerShift Gearbox Failure",
+    "Ford Engine Misfire and Rough Idling",
+    "Ford Engine Oil Leaks",
+    "Ford AC Not Cooling",
+    "Ford Turbocharger Failure",
+    "Ford Electrical and ECU Faults",
+    "Ford Timing Chain and Belt Failure",
+    "Ford Suspension Noise and Wear",
+    "Ford Power Steering Failure",
+    "Ford ABS Warning Light"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "heading": "50% Off - Limited Time Offer",
+   "blocks": [
+    {
+     "t": "ul",
+     "items": [
+      "Engine Oil - Fully Synthetic",
+      "Engine Oil Filter",
+      "Air Filter Service",
+      "AC Filter Service",
+      "All Fluid Top Up",
+      "120 Points Inspection",
+      "Car Wash"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Ford Major Service - All in One Ford Care",
+   "blocks": [
+    {
+     "t": "ul",
+     "items": [
+      "Engine Oil - Fully Synthetic",
+      "Engine Oil Filter",
+      "Air Filter Replace",
+      "AC Filter Replace",
+      "Spark Plugs Replace",
+      "Transmission Oil - Recomended Grade",
+      "Transmission Oil Filter",
+      "Trasmission Oil Pen Gasket"
+     ]
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Differential Oil - If Equipped",
+      "AC Gas Top Up",
+      "Wheel Alignment Check",
+      "Tyre Rotation - If Recommended",
+      "All Fluid Top Up",
+      "Service Reset",
+      "120 Points Inspection",
+      "Car Wash"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Why Dubai’s Ford Owners Trust Us Over the Dealership",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "At Station One Autos, the difference isn’t just cost — it’s care. While dealerships run on volume, we treat every Ford like it’s our own. Each vehicle receives a dedicated manufacturer-trained technician, a thorough multi-point inspection, and a clear, readable service report. Our licensed Ford workshop in Dubai is fully equipped with genuine Ford parts, manufacturer-recommended fluids, and advanced diagnostic tools — ensuring your vehicle performs exactly as Ford designed it to. Our specialists are certified in Ford mechanical systems, electrical diagnostics, and software programming, with expertise tailored to UAE road conditions, heat, and stop-start traffic. Every job is backed by a written warranty on both parts and labor — no hidden costs, no arguments. That accountability is why Ford owners across Dubai, Al Quoz, JLT, DIP, and Sheikh Zayed Road trust Station One Autos and recommend us to family and friends.",
+     "links": [
+      {
+       "text": "multi-point inspection",
+       "href": "/services/"
+      },
+      {
+       "text": "electrical diagnostics",
+       "href": "/services/car-electrical-repair-dubai/"
+      },
+      {
+       "text": "software programming",
+       "href": "/services/car-programming-dubai/"
+      }
+     ]
+    },
+    {
+     "t": "img",
+     "src": "/media/ford-mustang-auto-repair-dubai-station-one-autos-1.webp",
+     "w": 1350,
+     "h": 1800,
+     "alt": "Ford Mechanic Dubai"
+    }
+   ]
+  },
+  {
+   "heading": "Ford Car Service in Dubai — Simple, Stress-Free, Sorted",
+   "blocks": [
+    {
+     "t": "h3",
+     "x": "Book Your Collection"
+    },
+    {
+     "t": "p",
+     "x": "Call us, WhatsApp, or book online in under 60 seconds. Tell us your Ford model, your location in Dubai, and your preferred time. We handle the rest — no back-and-forth, no waiting on hold."
+    },
+    {
+     "t": "h3",
+     "x": "We Come to You"
+    },
+    {
+     "t": "p",
+     "x": "Our free pickup team collects your Ford from your home, office, or anywhere across Dubai — Sheikh Zayed Road, Al Barsha, Jumeirah, Business Bay, Deira, Al Quoz, and beyond. You carry on with your day."
+    },
+    {
+     "t": "h3",
+     "x": "Diagnosis, Quote & Your Green Light"
+    },
+    {
+     "t": "p",
+     "x": "Our Ford specialist performs a full diagnostic inspection and sends you a transparent, itemised quote via WhatsApp — including a video walkthrough of any issues found. We do not touch a single component until you approve. Not one bolt."
+    },
+    {
+     "t": "h3",
+     "x": "Back at Your Door"
+    },
+    {
+     "t": "p",
+     "x": "Once your Ford service or repair is complete, we deliver your car back to you clean, tested, and ready. You receive a full written service report detailing everything done, parts used, and your next recommended service interval."
+    }
+   ]
+  },
+  {
+   "heading": "What Makes Our Ford Service Center in Dubai Different",
+   "blocks": [
+    {
+     "t": "h3",
+     "x": "Free Pickup & Delivery"
+    },
+    {
+     "t": "p",
+     "x": "Free Pickup & Delivery Across Dubai We collect your Ford from any Dubai location and return it once complete — at no extra cost. Available 7 days a week."
+    },
+    {
+     "t": "h3",
+     "x": "100+ Diagnostic Checks"
+    },
+    {
+     "t": "p",
+     "x": "100+ Point Diagnostic Inspection Every Ford entering our workshop undergoes a comprehensive digital and mechanical diagnostic scan — covering engine, transmission, suspension, brakes, AC, and all onboard systems."
+    },
+    {
+     "t": "h3",
+     "x": "Genuine & OEM-Grade Parts Only"
+    },
+    {
+     "t": "p",
+     "x": "We source genuine Ford parts and manufacturer-approved alternatives. Every part is documented, verified, and covered by a parts warranty — no shortcuts, no substandard substitutes."
+    },
+    {
+     "t": "h3",
+     "x": "Approval Before Work Begins"
+    },
+    {
+     "t": "p",
+     "x": "You Approve Every Job First Nothing is done without your written confirmation. You see the exact cost, the exact parts, and the exact reason — before we lift a spanner. Transparent. Always."
+    },
+    {
+     "t": "h3",
+     "x": "Warranty on All Work"
+    },
+    {
+     "t": "p",
+     "x": "Warranty on Parts & Labor All repairs and services carried out at our Ford service center in Dubai come with a written warranty. If any issue arises from our work, we resolve it fully — at zero cost to you."
+    },
+    {
+     "t": "h3",
+     "x": "Dedicated Ford Specialist Workshop"
+    },
+    {
+     "t": "p",
+     "x": "We don't service everything for everyone. Ford is our focus. Our team's depth of knowledge across every Ford model — from Ranger to Expedition — means faster diagnosis, fewer return visits, and better outcomes."
+    }
+   ]
+  },
+  {
+   "heading": "Ford Models We Service – Premium Care by Station One Autos",
+   "blocks": [
+    {
+     "t": "ul",
+     "items": [
+      "Ford F-150",
+      "Ford F-150 Raptor",
+      "Ford Ranger",
+      "Ford Ranger Raptor",
+      "Ford Everest",
+      "Ford Explorer",
+      "Ford Expedition",
+      "Ford Expedition Max",
+      "Ford Edge",
+      "Ford Escape",
+      "Ford Mustang",
+      "Ford Mustang Mach-E",
+      "Ford Taurus",
+      "Ford Fusion",
+      "Ford Focus",
+      "Ford Fiesta",
+      "Ford EcoSport",
+      "Ford Transit",
+      "Ford Super Duty",
+      "Ford Flex",
+      "Ford Tourneo",
+      "Ford Territory",
+      "Ford Bronco"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Affordable Ford Service in Dubai — No Compromise, No Overcharging",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "At Station One Autos, affordable doesn’t mean cutting corners — it means cutting out the dealership markup. Our Ford service packages start from AED 299 for a minor service and AED 599 for a major service, consistently 30–40% below official dealership pricing. Every dirham is accounted for in a transparent, itemised quote sent to you before a single bolt is touched. You approve the cost, you approve the work — then we begin. Genuine parts, certified technicians, and a written warranty on every job. Dubai’s Ford owners deserve world-class service at a price that respects their budget. That is exactly what Station One Autos delivers, every single time."
+    }
+   ]
+  },
+  {
+   "heading": "Looking for Ford Service Near Me? We Come Straight to Your Door",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Stop searching and start booking. Station One Autos offers free Ford pickup and delivery across every Dubai neighbourhood — so your location is never a barrier to quality service. Whether you’re in Jumeirah, Business Bay, Al Barsha, Deira, Mirdif, Dubai Hills, or anywhere in between, our team collects your Ford from your home or office, services it at our fully equipped workshop, and returns it to you clean and road-ready. No need to sit in a waiting room or rearrange your day. Ford service near you isn’t just about distance — it’s about convenience. With Station One Autos, the workshop comes to you."
+    }
+   ]
+  },
+  {
+   "heading": "Ford Dubai Service — Specialist Workshop, Certified Standards",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "When Dubai’s Ford owners need a workshop they can rely on, they come to Station One Autos. We are a fully licensed, manufacturer-trained Ford specialist workshop operating in the heart of Dubai — not a general garage that services every brand, but a dedicated Ford center with deep expertise across every model in the UAE lineup. From the Ford Ranger Raptor to the Explorer, Mustang to Transit, our technicians follow Ford’s official service procedures, use genuine OEM parts, and document every job with a full written report. This is what proper Ford Dubai service looks like — professional, transparent, and built around your vehicle’s specific needs."
+    }
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "How much does a Ford service cost in Dubai?",
+   "a": "Ford service costs in Dubai vary by model, service type, and what parts are required. A Ford minor service at our center typically starts from AED 299, while a major service starts from AED 599 — significantly below official dealership pricing. You always receive a transparent quote before work begins, so there are no surprises."
+  },
+  {
+   "q": "How often should I service my Ford in Dubai?",
+   "a": "Ford recommends servicing every 10,000 km or 12 months — whichever comes first. However, Dubai’s extreme heat, heavy traffic, and dusty conditions can accelerate wear on engine oil, filters, and cooling systems. We recommend checking in every 8,000 km for vehicles used in heavy daily commuting."
+  },
+  {
+   "q": "Will servicing my Ford at an independent workshop void my warranty?",
+   "a": "No — under UAE consumer protection regulations, you are legally entitled to service your vehicle at any licensed workshop without voiding the manufacturer warranty, provided genuine or OEM-approved parts and correct service procedures are followed. Our Ford service center in Dubai meets all these requirements."
+  },
+  {
+   "q": "Do you offer free pickup for Ford servicing in Dubai?",
+   "a": "Yes. Free vehicle collection and delivery is available across all Dubai areas with every service booking. Our team picks up your Ford from your chosen address, services it at our workshop, and returns it to you — fully serviced, cleaned, and ready to drive."
+  },
+  {
+   "q": "How long does a Ford service take at your Dubai workshop?",
+   "a": "A Ford minor service is typically completed in 60 to 90 minutes. A full major service takes between 3 and 5 hours depending on the work required. For complex engine or transmission jobs, we provide an accurate time estimate upfront and keep you updated throughout."
+  },
+  {
+   "q": "Do you use genuine Ford parts?",
+   "a": "Yes. We use genuine Ford OEM parts sourced through authorised suppliers. Where genuine parts are unavailable, we use manufacturer-approved OEM-equivalent components that meet Ford’s exact specifications. Every part is documented in your service report."
+  }
+ ],
+ "images": [
+  {
+   "src": "/media/ford-mustang-auto-repair-dubai-station-one-autos-1.webp",
+   "w": 1350,
+   "h": 1800,
+   "alt": "Ford Mechanic Dubai"
+  }
+ ]
+}

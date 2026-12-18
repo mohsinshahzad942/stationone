@@ -1,0 +1,170 @@
+{
+ "url": "/privacy-policy/",
+ "kind": "other",
+ "title": "Privacy Policy - Station One Autos",
+ "description": "Last Updated: February 3, 2026",
+ "published": "2026-02-03T07:03:54+00:00",
+ "modified": "2026-02-03T07:04:07+00:00",
+ "h1": null,
+ "intro": [],
+ "sections": [
+  {
+   "heading": "Privacy Policy",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Last Updated: February 3, 2026"
+    },
+    {
+     "t": "p",
+     "x": "At Station One Autos, we value your privacy and are committed to protecting your personal information. This Privacy Policy explains how we collect, use, and safeguard your data when you visit our website or use our car repair and auto service solutions."
+    }
+   ]
+  },
+  {
+   "heading": "1. Information We Collect",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "We may collect the following information when you use our website or services:"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Personal details such as name, phone number, email address, and location when you contact us or request a service.",
+      "Vehicle-related information such as car model, service requests, and messages.",
+      "Technical data such as IP address, browser type, device information, and cookies."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "This information helps us provide better car services and improve your experience."
+    }
+   ]
+  },
+  {
+   "heading": "2. How We Use Your Information",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "We use your information to:"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Provide car repair, maintenance, and roadside services.",
+      "Respond to inquiries and service requests.",
+      "Improve our website and services.",
+      "Communicate with you regarding offers, updates, or support.",
+      "Ensure website security and legal compliance."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Your data helps us deliver reliable and professional car services in Dubai."
+    }
+   ]
+  },
+  {
+   "heading": "3. Cookies and Tracking Technologies",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Our website may use cookies to enhance your browsing experience and analyze website traffic. Cookies help us understand how visitors interact with our site so we can improve our services."
+    },
+    {
+     "t": "p",
+     "x": "You can disable cookies in your browser settings, but some website features may not work properly."
+    }
+   ]
+  },
+  {
+   "heading": "4. Data Security",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "We implement reasonable security measures to protect your personal information from unauthorized access, misuse, or disclosure. However, no online system is completely secure, and we cannot guarantee absolute security."
+    }
+   ]
+  },
+  {
+   "heading": "5. Sharing of Information",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "We do not sell, trade, or rent your personal information to third parties."
+    },
+    {
+     "t": "p",
+     "x": "We may share information only:"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "With trusted partners who help us operate our services.",
+      "When required by law or legal authorities."
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "6. Third-Party Links",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Our website may contain links to third-party websites. We are not responsible for the privacy practices of those websites. We recommend reviewing their privacy policies separately."
+    }
+   ]
+  },
+  {
+   "heading": "7. Your Rights",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "You have the right to:"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Request access to your personal data.",
+      "Request correction or deletion of your information.",
+      "Withdraw consent for data processing, where applicable."
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "8. Changes to This Privacy Policy",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated date."
+    }
+   ]
+  },
+  {
+   "heading": "9. Contact Information",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "If you have any questions about this Privacy Policy, you can contact us:"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Website: StationOneAutos.com",
+      "Email: info@stationoneautos.com",
+      "Phone: +971 58 652 2602",
+      "Address: 18th Street, Al Quoz Industrial Area 1, Dubai"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "(These details are taken from your website.)"
+    }
+   ]
+  }
+ ],
+ "faqs": [],
+ "images": []
+}

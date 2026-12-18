@@ -1,0 +1,90 @@
+{
+ "url": "/services/car-detailing-dubai/",
+ "kind": "service",
+ "isNew": true,
+ "title": "Car Detailing Dubai | Interior & Exterior Detailing in Al Quoz | Station One Autos",
+ "description": "Car detailing at Station One Autos in Al Quoz, Dubai: interior and exterior cleaning and paint care for luxury and everyday cars, alongside PPF, wrapping and bodywork.",
+ "h1": "Car Detailing in Dubai",
+ "intro": [
+  {
+   "t": "p",
+   "x": "Detailing is the careful cleaning and finishing of a car inside and out, done by hand and with the right products for each surface. At Station One Autos it sits alongside our paint protection film, wrapping and body shop work, so the same team can advise on what your paint and interior actually need."
+  },
+  {
+   "t": "p",
+   "x": "Complete car detailing is also included in every Station One Autos service contract."
+  }
+ ],
+ "sections": [
+  {
+   "heading": "What detailing covers",
+   "blocks": [
+    {
+     "t": "h3",
+     "x": "Exterior"
+    },
+    {
+     "t": "p",
+     "x": "Safe hand washing and decontamination of the paint, wheels, tyres and glass, followed by finishing of the paintwork and trim."
+    },
+    {
+     "t": "h3",
+     "x": "Interior"
+    },
+    {
+     "t": "p",
+     "x": "Vacuuming and cleaning of carpets, mats and upholstery, and care of leather, plastics, screens and trim with products suited to each material."
+    },
+    {
+     "t": "h3",
+     "x": "Paint condition"
+    },
+    {
+     "t": "p",
+     "x": "Swirls, light scratches and dull paint are assessed before any machine work. Where paint is damaged rather than dull, the body shop is usually the better answer."
+    }
+   ]
+  },
+  {
+   "heading": "Detailing in Dubai's climate",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Dust, sand, humidity and intense sun are hard on paint and interiors. Sand-contaminated washing mitts cause much of the swirling seen on dark cars, and UV exposure dries leather and fades trim. Regular, careful cleaning protects the finish and the value of the car."
+    },
+    {
+     "t": "p",
+     "x": "If you want longer-term protection after detailing, ask about paint protection film or a wrap."
+    }
+   ]
+  },
+  {
+   "heading": "Booking a detail",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Tell us the make and model, the condition of the paint and interior, and whether you would like collection from your home or office. We will confirm what the work involves and how long the car will be with us."
+    }
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Is detailing included in a service contract?",
+   "a": "Yes. Complete car detailing is listed as a benefit of every Station One Autos service contract. See the service contracts page for the packages."
+  },
+  {
+   "q": "Can detailing remove scratches?",
+   "a": "Light swirls and marring in the clear coat can often be reduced or removed by machine polishing. Scratches through the clear coat or paint need body shop repair."
+  },
+  {
+   "q": "Should I detail the car before fitting PPF?",
+   "a": "Yes. Paint protection film should be fitted over clean, decontaminated paint, so preparation is part of the PPF process."
+  },
+  {
+   "q": "Do you collect the car?",
+   "a": "Collection and delivery can be arranged across Dubai. Ask when you book."
+  }
+ ],
+ "images": []
+}
