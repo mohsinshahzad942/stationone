@@ -1,13 +1,9 @@
-/** Areas of the car a visitor can pick in the 3D showroom, each linked to existing service pages. */
+/** Areas of the car a visitor can pick on the showroom photo, each linked to existing service pages. */
 export type Zone = {
   id: string;
   label: string;
-  /** Position on the normalised car (metres; +z is the front, +x the right-hand side). */
-  pos: [number, number, number];
-  /** Direction the hotspot faces, used to hide it when that side of the car is turned away. */
-  normal: [number, number, number];
-  /** Camera position used when the zone is selected. */
-  view: [number, number, number];
+  /** Hotspot position on the McLaren 570S side photo, in % of width and height. */
+  at: [number, number];
   text: string;
   services: { name: string; href: string }[];
 };
@@ -16,9 +12,7 @@ export const zones: Zone[] = [
   {
     id: "engine",
     label: "Engine & electronics",
-    pos: [0, 0.82, 1.45],
-    normal: [0, 0.6, 1],
-    view: [2.6, 2.2, 5.6],
+    at: [31, 42],
     text: "Warning lights, misfires, overheating and electrical faults start with fault codes, live data and a hands-on check.",
     services: [
       { name: "Computer Diagnostics", href: "/services/computer-diagnostics-dubai/" },
@@ -31,9 +25,7 @@ export const zones: Zone[] = [
   {
     id: "wheels",
     label: "Brakes, tyres & suspension",
-    pos: [1.0, 0.38, 1.42],
-    normal: [1, 0, 0.25],
-    view: [5.4, 0.9, 3.2],
+    at: [76.5, 66],
     text: "Noise, vibration, pulling and uneven tyre wear usually trace back to brakes, alignment or the suspension.",
     services: [
       { name: "Brake Repair", href: "/services/car-brake-repair-dubai/" },
@@ -45,9 +37,7 @@ export const zones: Zone[] = [
   {
     id: "cabin",
     label: "Cabin & air conditioning",
-    pos: [0, 1.18, -0.1],
-    normal: [0, 1, 0],
-    view: [3.2, 4.4, 2.4],
+    at: [50, 36],
     text: "Warm air, weak airflow or smells from the vents: AC diagnosis, leak detection and recharge with the correct refrigerant.",
     services: [
       { name: "Car AC Repair", href: "/services/car-ac-repair-dubai/" },
@@ -57,9 +47,7 @@ export const zones: Zone[] = [
   {
     id: "body",
     label: "Paint, film & bodywork",
-    pos: [1.02, 0.72, -0.35],
-    normal: [1, 0.1, 0],
-    view: [5.8, 1.6, -0.6],
+    at: [63, 60],
     text: "Paint protection film, wraps, carbon fibre parts, accident repair and paintwork, finished in our Al Quoz workshop.",
     services: [
       { name: "Paint Protection Film (PPF)", href: "/services/paint-protection-film-dubai/" },
@@ -72,9 +60,7 @@ export const zones: Zone[] = [
   {
     id: "drivetrain",
     label: "Gearbox & drivetrain",
-    pos: [0, 0.55, -2.15],
-    normal: [0, 0.2, -1],
-    view: [-3.2, 1.7, -5.4],
+    at: [13, 56],
     text: "Slipping, harsh or delayed gear changes and transmission warnings, diagnosed before any rebuild or replacement.",
     services: [
       { name: "Car Transmission Repair", href: "/services/car-transmission-repair-dubai/" },

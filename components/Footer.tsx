@@ -84,10 +84,6 @@ export default function Footer() {
 
         <div className="flex flex-col gap-3 border-t border-line py-8 text-xs text-mist md:flex-row md:items-center md:justify-between">
           <p>© {year} {business.name}. Independent workshop, not affiliated with or authorised by any vehicle manufacturer. Brand names are used to describe the vehicles we service.</p>
-          <p>
-            3D car: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-bone">&ldquo;Car Concept&rdquo;</a> by Eric Chadwick / Darmstadt Graphics Group,{" "}
-            <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license" className="underline underline-offset-2 hover:text-bone">CC BY 4.0</a>, modified. A concept model, not a customer vehicle.
-          </p>
         </div>
       </div>
     </footer>

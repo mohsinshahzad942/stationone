@@ -1,85 +1,71 @@
 "use client";
-import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { sceneMode } from "@/lib/webgl";
+import { useState } from "react";
 import { Arrow } from "../Icons";
-import type { Finish } from "../hero/HeroScene";
 import { zones } from "./zones";
 
-const ShowroomScene = dynamic(() => import("./ShowroomScene"), { ssr: false });
-
 /**
- * Homepage section: a 3D car the visitor can spin, with hotspots for each area of the car.
- * The zone list beside it is the accessible, no-WebGL route to the same links.
+ * Homepage section: a real customer car photographed in the workshop, with a hotspot on each
+ * area of the car. The zone list beside it is the keyboard and screen-reader route to the same links.
  */
 export default function Showroom() {
-  const box = useRef<HTMLDivElement>(null);
-  const [mode, setMode] = useState<"poster" | "full" | "lite">("poster");
-  const [ready, setReady] = useState(false);
-  const [active, setActive] = useState(false);
-  const [touch, setTouch] = useState(false);
   const [selected, setSelected] = useState<string>(zones[0].id);
-  const [userPicked, setUserPicked] = useState(false);
-  const finish: Finish = "white";
-
-  useEffect(() => {
-    const el = box.current;
-    if (!el) return;
-    setTouch(window.matchMedia("(pointer: coarse)").matches);
-    let started = false;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        setActive(e.isIntersecting);
-        // Load the scene only when the section approaches the viewport.
-        if (e.isIntersecting && !started) {
-          started = true;
-          const m = sceneMode();
-          if (m) setMode(m);
-        }
-      },
-      { rootMargin: "300px 0px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  const pick = (id: string) => {
-    setSelected(id);
-    setUserPicked(true);
-  };
   const zone = zones.find((z) => z.id === selected) ?? zones[0];
 
   return (
     <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-      <div ref={box} className="relative aspect-[4/3] overflow-hidden rounded-sm border border-line bg-ink lg:col-span-8 lg:aspect-[16/10]">
-        <Image
-          src="/media/hero/hero-poster.webp"
-          alt=""
-          fill
-          sizes="(min-width:1024px) 66vw, 100vw"
-          className={`object-cover transition-opacity duration-1000 ${ready ? "opacity-0" : "opacity-100"}`}
-        />
-        {mode !== "poster" && (
-          <div className={`absolute inset-0 transition-opacity duration-1000 ${ready ? "opacity-100" : "opacity-0"}`}>
-            <ShowroomScene
-              lite={mode === "lite"}
-              touch={touch}
-              active={active}
-              selected={userPicked ? selected : null}
-              onSelect={pick}
-              onReady={() => setReady(true)}
-              finish={finish}
-            />
+      <div className="relative lg:col-span-8">
+        <div className="hud-corners relative aspect-[1800/774] overflow-hidden rounded-sm border border-line bg-ink">
+          <Image
+            src="/media/mclaren-570s-2018-station-one-autos-3.webp"
+            alt="White McLaren 570S side profile in the Station One Autos workshop, Al Quoz"
+            fill
+            sizes="(min-width:1024px) 66vw, 100vw"
+            className="object-cover"
+          />
+          <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-ink/85 to-transparent md:h-20" />
+          <div aria-hidden className="hud-grid pointer-events-none absolute inset-0 opacity-40" />
+          {zones.map((z, i) => {
+            const on = z.id === selected;
+            return (
+              <button
+                key={z.id}
+                type="button"
+                tabIndex={-1}
+                aria-hidden
+                onClick={() => setSelected(z.id)}
+                style={{ left: `${z.at[0]}%`, top: `${z.at[1]}%` }}
+                className="group absolute -translate-x-1/2 -translate-y-1/2"
+              >
+                <span className={`absolute inset-0 rounded-full ${on ? "animate-ping bg-champagne/40" : ""}`} />
+                <span
+                  className={`relative flex h-7 w-7 items-center justify-center rounded-full border text-[0.7rem] font-medium backdrop-blur transition-all md:h-9 md:w-9 md:text-xs ${
+                    on
+                      ? "border-champagne bg-champagne text-ink shadow-[0_0_24px_rgba(77,141,255,.8)]"
+                      : "border-white/60 bg-ink/50 text-bone group-hover:border-champagne group-hover:text-champagne"
+                  }`}
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span
+                  className={`mono pointer-events-none absolute left-1/2 top-full mt-2 hidden -translate-x-1/2 whitespace-nowrap rounded-sm bg-ink/80 px-2 py-1 text-[0.62rem] uppercase tracking-[0.18em] transition-opacity md:block ${
+                    on ? "text-glow opacity-100" : "text-bone opacity-0 group-hover:opacity-100"
+                  }`}
+                >
+                  {z.label}
+                </span>
+              </button>
+            );
+          })}
+          <div className="mono pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between p-3 text-[0.6rem] uppercase tracking-[0.2em] text-silver md:p-5 md:text-[0.68rem]">
+            <span className="flex items-center gap-2">
+              <span aria-hidden className="h-1.5 w-1.5 animate-pulse rounded-full bg-champagne" />
+              McLaren 570S · real customer car
+            </span>
+            <span className="hidden sm:inline">Tap a number</span>
           </div>
-        )}
-        <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between p-4 text-[0.68rem] uppercase tracking-[0.24em] text-mist md:p-6">
-          <span className="flex items-center gap-2">
-            <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${ready ? "animate-pulse bg-champagne" : "bg-mist/50"}`} />
-            {ready ? "Live 3D" : "3D preview"}
-          </span>
-          {ready && <span>{touch ? "Tap a + to explore" : "Drag to rotate · click a +"}</span>}
         </div>
       </div>
 
@@ -92,10 +78,10 @@ export default function Showroom() {
                 role="tab"
                 aria-selected={selected === z.id}
                 aria-controls="showroom-panel"
-                onClick={() => pick(z.id)}
+                onClick={() => setSelected(z.id)}
                 className={`flex w-full items-center gap-4 py-4 text-left transition-colors ${selected === z.id ? "text-bone" : "text-mist hover:text-silver"}`}
               >
-                <span className="tabular text-xs text-champagne/80">{String(i + 1).padStart(2, "0")}</span>
+                <span className="tabular mono text-xs text-champagne/80">{String(i + 1).padStart(2, "0")}</span>
                 <span className="text-lg font-medium">{z.label}</span>
               </button>
             </li>

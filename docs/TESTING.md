@@ -41,17 +41,16 @@ SMTP delivery uses Nodemailer and was not tested against a real mailbox, because
 
 Notes:
 
-- The test machine has no GPU, so the homepage 3D falls back to the poster image there (by design, see README). On a phone with a GPU the lighter 3D scene loads after the page is idle, so it does not delay first paint or LCP.
 - LCP is above the 2.5 s target in Lighthouse's throttled simulation; most of it is render delay from hydration under the 4× CPU slowdown. Field data (Search Console's Core Web Vitals report) after launch is the real measure. CLS is 0 on every page tested.
 - Remaining accessibility notes: one heading-level skip on service pages (migrated content jumps from H2 to H4 in places) and two migrated tables on a blog post without header cells.
 
-## 3D hero
+## Hero and showroom
 
-Checked visually at 1440 × 900 and 390 × 844 in three scroll positions: front three-quarter, head-on, rear. Paint finish selector, mouse parallax and scroll camera work. Logos in the model's textures (Khronos, 3D Commerce) were found and removed. Poster image is a real render of the same scene.
+Checked visually at 1440 × 900 and 390 × 844: the photo hero (all four slides, scan reveal, pause on manual pick) and the McLaren hotspot showroom. No horizontal overflow at 390 px. The 3D concept car and three.js were removed in this round, which also removes the WebGL fallback logic.
 
 ## Not tested here
 
-- Real devices (iOS Safari, Android Chrome) and real GPUs.
+- Real devices (iOS Safari, Android Chrome).
 - Live SMTP delivery and Cloudflare Turnstile with real keys.
 - Google's Rich Results Test (needs the public URL). The JSON-LD uses AutoRepair, Organization, WebSite, Service, OfferCatalog/Offer, BlogPosting and BreadcrumbList. There is no FAQPage markup (Google only shows FAQ results for government and health sites) and no AggregateRating (the review count could not be verified).
 

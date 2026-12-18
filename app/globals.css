@@ -268,3 +268,17 @@ details[open] .faq-icon { transform: rotate(45deg); }
 @keyframes blink { 50% { opacity: 0.25; } }
 .blink { animation: blink 1.6s steps(2) infinite; }
 @media (prefers-reduced-motion: reduce) { .blink { animation: none; } }
+
+/* ------------------------------------------------------------ hero slides */
+@keyframes scanIn { from { clip-path: inset(0 100% 0 0); filter: saturate(0.2) brightness(1.4) hue-rotate(190deg); } 60% { filter: none; } to { clip-path: inset(0 0 0 0); } }
+.hero-scan-in { animation: scanIn 1.3s cubic-bezier(.6,0,.2,1) both; }
+@keyframes scanBar { from { left: 0; opacity: 1; } 90% { opacity: 1; } to { left: 100%; opacity: 0; } }
+.hero-scan-bar { left: 0; opacity: 0; background: #8fb8ff; box-shadow: 0 0 30px 10px rgb(77 141 255 / 0.65), 0 0 120px 40px rgb(77 141 255 / 0.25); animation: scanBar 1.3s cubic-bezier(.6,0,.2,1) both; }
+@keyframes drift { from { transform: scale(1); } to { transform: scale(1.08); } }
+.hero-drift { animation: drift 9s ease-out both; }
+@keyframes progress { from { width: 0; } to { width: 100%; } }
+.hero-progress { animation: progress linear both; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-scan-in, .hero-scan-bar, .hero-drift, .hero-progress { animation: none; }
+  .hero-progress { width: 100%; }
+}

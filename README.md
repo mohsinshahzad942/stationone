@@ -2,7 +2,7 @@
 
 Rebuild of [stationoneautos.com](https://stationoneautos.com/) for Station One Autos, an independent luxury car repair workshop in Al Quoz Industrial Area 1, Dubai.
 
-- **Stack:** Next.js 16 (App Router, static generation), React 19, TypeScript, Tailwind CSS 4, Three.js with React Three Fiber and Drei for the 3D hero, GSAP ScrollTrigger for one cinematic image reveal.
+- **Stack:** Next.js 16 (App Router, static generation), React 19, TypeScript, Tailwind CSS 4, GSAP ScrollTrigger for one cinematic image reveal. No 3D library: every car on the site is a real customer car photographed in the workshop.
 - **Pages:** ~200 static pages. All 231 URLs of the old site are kept or 301-redirected (see [docs/MIGRATION.md](docs/MIGRATION.md)).
 - **Content:** every existing page, blog post, FAQ and review was migrated from the live site into `content/` as JSON. Nothing in the content was rewritten except draft placeholders (see [docs/CONTENT-ISSUES.md](docs/CONTENT-ISSUES.md)).
 
@@ -76,21 +76,18 @@ After the domain switch:
 
 ```
 app/            routes (App Router), sitemap.ts, robots.ts, api/enquiry
-components/     UI; components/hero holds the 3D scene
+components/     UI; components/hero holds the photo hero
 content/        migrated pages and blog posts (JSON / Markdown)
 lib/            business data, catalogue, SEO helpers, redirects, validation
-public/         logo, icons, Open Graph image, media, 3D model
+public/         logo, icons, Open Graph image, media
 scripts/        crawl, import, asset and test scripts
 docs/           migration map, testing report, content issues, credits, audit data
 ```
 
-## The 3D hero
+## The hero and showroom
 
-`components/hero/HeroScene.tsx` renders a licensed 3D car (see [docs/CREDITS.md](docs/CREDITS.md)) in a studio lit like the workshop's hexagonal LED ceiling. Mouse movement moves the camera slightly; scrolling moves it around the car in three chapters; a selector changes the paint finish. The scene is loaded only after the page is idle, and:
+The hero (`components/hero/Hero.tsx`) is a full-screen slideshow of four real customer cars from the workshop (McLaren 570S, Ferrari 488 GTB, Rolls-Royce, Lamborghini Urus Performante). Each change is revealed by a blue scan line, the photo drifts slowly and follows the mouse a little, and a panel names the car. It auto-advances every 6.5 seconds; the buttons pause it. With reduced motion there is no drift, parallax or scan.
 
-- the H1 and all text are server-rendered, so nothing depends on WebGL;
-- a poster rendered from the same scene shows first and stays when WebGL2 is missing, the browser only has a software renderer, or Data Saver is on;
-- phones, low-memory devices and visitors who prefer reduced motion get a lighter scene, and with reduced motion the camera does not move on scroll;
-- rendering pauses when the hero is off screen (browsers also stop it in hidden tabs).
+The showroom section (`components/showroom/Showroom.tsx`) puts numbered hotspots on a side photo of the McLaren 570S. Each hotspot opens the matching services; the list beside it does the same for keyboard and screen-reader users.
 
-Append `?3d=force` to a URL to force the 3D on a software renderer (for screenshots).
+An earlier version used a 3D concept car (three.js). It was removed at the owner's request because it looked cartoonish next to the real cars.
